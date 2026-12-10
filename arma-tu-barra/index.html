@@ -56,8 +56,8 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 .preset[aria-pressed="true"] .tag{background:var(--paper);color:var(--ink)}
 
 .step{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);padding:14px 14px 8px}
-.kinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 12px}
-.kind{height:36px;padding:0 2px;border-radius:3px;border:1px solid var(--rule);font-weight:600;font-size:13px;white-space:nowrap}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px}
+.kind{height:38px;padding:0 8px;border-radius:3px;border:1px solid var(--rule);font-weight:600;font-size:14px;white-space:nowrap}
 .kind[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .kinds-wrap{padding-bottom:12px;background:var(--paper)}
 .kinds-wrap .step{padding-top:12px;padding-bottom:7px}
@@ -70,11 +70,11 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 .howto{font-size:13px;color:#8A8A84;white-space:nowrap}
 .shelf-row{padding:0 10px}
 .shelf-row h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8A8A84;padding:12px 4px 0}
-.bottles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:4px}
+.bottles{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));row-gap:4px}
 .bt{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 2px;border-radius:3px;color:var(--paper);-webkit-touch-callout:none}
 .bt::after{content:'';position:absolute;left:0;right:0;top:101px;height:5px;background:linear-gradient(#E6E6E4,#8F8F8D);box-shadow:0 -12px 16px -8px rgba(255,255,255,.28)}
 .bt .bot{display:block;width:46px;height:auto;overflow:visible;transform-origin:50% 96%;transition:transform .18s var(--ease),opacity .2s}
-.bt-n{min-height:2.3em;margin-top:9px;padding:0 2px;font-size:11.5px;font-weight:500;line-height:1.15;text-align:center;color:#D9D9D4}
+.bt-n{min-height:2.3em;margin-top:9px;padding:0 3px;font-size:11px;font-weight:500;line-height:1.15;text-align:center;color:#D9D9D4}
 .bt .n{position:absolute;top:2px;right:3px;z-index:1;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;line-height:20px;text-align:center}
 .bt .n:empty{display:none}
 .bt:active .bot{transform:translateY(-3px)}
@@ -189,6 +189,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 @media (pointer:coarse){
   .qty button{width:40px;height:40px}
   .card .chip{min-height:44px}
+  .kind{height:44px}
 }
 .fiesta .bt .bot{transform:rotate(var(--lean,0deg))}
 @media (prefers-reduced-motion:reduce){
@@ -196,7 +197,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 }
 
 /* Tablet: the back bar and the glass side by side, the recipe card underneath */
-@media (min-width:761px) and (max-width:1180px){
+@media (min-width:760.02px) and (max-width:1180px){
   .intro{grid-template-columns:1fr;gap:12px}
   .work{grid-template-columns:420px minmax(0,1fr);height:auto}
   .shelf,.stage{height:600px}
@@ -208,7 +209,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
   .barra{grid-template-columns:minmax(0,1fr) auto}
   .slots{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:761px) and (max-width:900px){
+@media (min-width:760.02px) and (max-width:900px){
   .work{grid-template-columns:380px minmax(0,1fr)}
   .stage-top{flex-direction:column;gap:2px}
 }
@@ -243,9 +244,6 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
   .fill{white-space:nowrap}
   .fill .oz{display:none}
   .meter,.hint,.stage-actions{padding-left:var(--pad);padding-right:var(--pad)}
-  .bottles{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .kinds{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .kind{font-size:14px}
   .wall-h{flex-direction:column;gap:2px}
   .mode-crear .shelf::after{display:none}
   .ftag{top:40px;right:var(--pad)}
@@ -437,6 +435,7 @@ const FIESTA_ASKED = /(?:^|[?&])modo=fiesta(?:&|$)/.test(location.search);
 const fiesta = () => FIESTA_ASKED && !reduced();
 const haptic = p => { if(fiesta() && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} };
 const G = {x0:110, top:104, w:180, taper:24, floor:296, fillTop:128}; G.cx=G.x0+G.w/2;
+let emptyShown=null;
 const UNIT = (G.floor-G.fillTop)/MAX;
 const PIV = [200,172];
 const TIN = 'M100 136 L127 12 Q129 4 137 4 L263 4 Q271 4 273 12 L300 136 Z';
@@ -510,7 +509,7 @@ function initScene(){
   <path id="streamO" fill="none" stroke="#0E0E0C" stroke-linecap="round" opacity="0"/><path id="stream" fill="none" stroke-linecap="round" opacity="0"/>
   <g id="grains"></g>
   <g id="labels"></g>
-  <text id="emptyMsg" class="lbl2" x="${G.cx}" y="${G.floor-90}" text-anchor="middle"></text>`;
+  <text id="emptyMsg" class="lbl2" x="${G.cx}" y="${G.floor-104}" text-anchor="middle"></text>`; emptyShown=null;
   fly.innerHTML='<path id="flySO" fill="none" stroke="#0E0E0C" stroke-linecap="round" opacity="0"/><path id="flyS" fill="none" stroke-linecap="round" opacity="0"/><g id="flyB"></g><g id="flyFx"></g><g id="flyTop"></g>';
 }
 
@@ -805,7 +804,8 @@ function draw(now){
   const [px,py]=garnPivot(V.gar.id), sprig=V.gar.id==='menta'||V.gar.id==='romero', gc=sprig?[px,py-14]:[GX,GY];
   const gg=$('#garn'); gg.setAttribute('opacity', V.gar.o.toFixed(3));
   gg.setAttribute('transform', `translate(0 ${V.gar.y.toFixed(1)}) rotate(${V.gar.r.toFixed(1)} ${gc[0]} ${gc[1]}) translate(${px} ${py}) scale(1 ${V.gar.sy.toFixed(3)}) translate(${-px} ${-py})`);
-  $('#emptyMsg').textContent = (tot<.01 && !FS.on && S.mode==='crear' && !V.freeze) ? (S.kind?'Toca una botella para servir':'Elige un tipo de coctel') : '';
+  const em=(tot<.01 && !FS.on && S.mode==='crear' && !V.freeze) ? (S.kind?'Toca una botella|para servir':'Elige un tipo|de coctel') : '';
+  if(em!==emptyShown){ emptyShown=em; $('#emptyMsg').innerHTML=em ? em.split('|').map((t,i)=>`<tspan x="${G.cx}" dy="${i?'1.3em':0}">${t}</tspan>`).join('') : ''; }
   drawFly(now);
 }
 /* The page-wide overlay: bottles in flight, their stream, confetti */

@@ -104,6 +104,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 .fill b{color:var(--ink);font-weight:600}
 .glass-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 16px}
 #glass{width:100%;max-width:470px;height:100%;max-height:340px;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#shaker,#gh1,#gh2{pointer-events:none} /* the parked tin sits above the glass, invisible: it must not swallow clicks */
 #glass .lbl{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
 #glass .lbl2{font-family:var(--sans);font-size:13px;fill:var(--fg-2)}
 #glass .lbl3{font-family:var(--sans);font-size:11px;fill:var(--fg-2);font-variant-numeric:tabular-nums}
@@ -1125,7 +1126,7 @@ function renderHint(){
     if(!k) m='Elige un tipo de coctel para empezar.';
     else if(k.spirits.length && !S.parts.some(([id])=>k.spirits.includes(id) && ING[id].g==='licor')) { const l=listEs(k.spirits.filter(id=>ING[id].g==='licor' && id!=='espumante')).toLowerCase(), i=l.lastIndexOf(' y '); m=`Empieza por la base: ${i<0?l:l.slice(0,i)+' o '+l.slice(i+3)}.`; }
     else if(t<6) m=`Sigue sirviendo: faltan ${partsWord(6-t)} (${ml(6-t)} ml) para un vaso completo.`;
-    else if(b<-.6) m='Quedó ácido. Suavízalo con algo de Para endulzar o una fruta dulce.';
+    else if(b<-.6) m='Quedó ácido. Suavízalo con un endulzante o una fruta dulce.';
     else if(b>1.4) m='Quedó dulce. Equilíbralo con un poco de limón.';
     else if(!S.mixed) m='Buen balance. Mézclalo para ver el color final.';
     else m='Listo. Ponle nombre y agrégalo a tu Barra.';

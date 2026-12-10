@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Build your Barra · Elixir on Tap</title>
+<meta name="description" content="Build your Barra: pick four cocktails from the menu or make your own in the mixer, and get a quote for the tower at your event.">
+<link rel="alternate" hreflang="es" href="../../arma-tu-barra/">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="x-default" href="../../arma-tu-barra/">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../../assets/img/logo-icon-ink.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/mixer.css?v=1">
+<script>try{if(sessionStorage.getItem('eot-edad')==='ok'||/[?&]edad=18(&|$)/.test(location.search))document.documentElement.classList.add('edad-ok')}catch(e){}</script>
+</head>
+<body data-page="mixer" data-home="../">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <img src="../../assets/img/logo-lockup-ink.svg" alt="Elixir on Tap" width="200" height="87">
+  <h2 id="gate-t" class="ask">Are you <span class="box">18</span> or older?</h2>
+  <p class="ask">We serve cocktails with alcohol. Confirm your age to come in.</p>
+  <div class="row"><button class="btn btn-ink" data-age="yes">Yes, I’m 18 or older</button><button class="btn btn-line" data-age="no">I’m under 18</button></div>
+  <div class="bye" tabindex="-1"><h2>Come back when you’re 18.</h2><p style="margin:16px auto 0">This site is for adults only. Thanks for telling us the truth.</p></div>
+  <small lang="es">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</small>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a href="../" aria-label="Elixir on Tap, home"><img class="logo" src="../../assets/img/logo-lockup-ink.svg" alt="Elixir on Tap" width="124" height="54"></a>
+  <nav class="nav" aria-label="Main"><a href="../#barras">Bars</a><a href="./" aria-current="page">Build your Barra</a><a href="../#eventos">Events</a><a href="../#preguntas">FAQ</a></nav>
+  <div class="end">
+    <span class="lang"><a href="../../arma-tu-barra/" hreflang="es" lang="es" aria-label="Español">ES</a><b aria-current="true">EN</b></span>
+    <button class="btn btn-ink barra-btn" data-eot="quote"><span class="taps" data-taps></span>Quote</button>
+    <button class="menu-btn" data-eot="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="../#barras">Bars</a><a href="./" aria-current="page" data-eot="menu-link">Build your Barra</a><a href="../#eventos">Events</a><a href="../#preguntas">FAQ</a><a href="https://www.instagram.com/elixirpanama/" rel="noopener">Instagram</a>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="intro">
+    <h1>Build your <span class="box">Barra.</span></h1>
+    <div class="intro-side"><p class="lede">Each tap on your bar pours one cocktail. Pick from the menu or make your own; we batch it in a keg and it arrives ready for your event.</p><button class="fsw" id="fsw" role="switch" aria-checked="true" data-action="fiesta"><span class="fsw-track" aria-hidden="true"><span class="fsw-dot"></span></span>Party mode</button></div>
+  </section>
+
+  <section class="work" id="work" aria-label="Mixer">
+    <div class="shelf">
+      <div class="tabs" role="tablist" aria-label="How do you want to start">
+        <button class="tab" role="tab" data-mode="carta">From the menu</button>
+        <button class="tab" role="tab" data-mode="crear">Make my own</button>
+      </div>
+      <div class="shelf-body" id="shelf"></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-top"><p class="stage-title" id="stageTitle"></p><p class="fill" id="fill"></p></div>
+      <div class="glass-wrap"><svg id="glass" viewBox="0 0 470 340" role="img" aria-label="The glass with your cocktail"></svg></div>
+      <button class="lever-hit" id="leverHit" data-action="surprise" aria-label="Surprise me: pull the tap and we’ll build you a cocktail" hidden></button>
+      <div class="meter" aria-hidden="true"><span>Tart</span><div class="track"><span class="ok"></span><span class="mk" id="mk"></span></div><span>Sweet</span></div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="stage-actions" id="stageActions"></div>
+    </div>
+
+    <div class="card" id="card"></div>
+  </section>
+
+  <section class="barra" aria-label="Your Barra">
+    <div class="barra-h"><b>Your Barra</b><small id="barraCount"></small></div>
+    <ol class="slots" id="slots"></ol>
+    <button class="btn btn-paper" data-action="quote">Quote my Barra</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <img class="logo" src="../../assets/img/logo-lockup-white.svg" alt="Elixir on Tap" width="147" height="64" loading="lazy">
+  <div class="foot-cols">
+    <div><b>Quote</b><a href="./">Build your Barra</a><a href="../#cotizar">Quote without choosing</a></div>
+    <div><b>Instagram</b><a href="https://www.instagram.com/elixirpanama/" rel="noopener">@elixirpanama</a></div>
+    <div><b>ELIXIR ON TAP, S.A.</b>Panama City</div>
+  </div>
+  <p class="legal"><span lang="es">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</span><span>Proposal mockup, not the official site. Sample ingredients, measures and prices.</span></p>
+</footer>
+
+<div class="dock" role="region" aria-label="My Barra">
+  <div class="dock-h"><b>My Barra</b><span class="taps" data-taps id="dockTaps"></span><small data-count>0/4</small></div>
+  <button class="btn btn-paper" data-action="quote">Quote</button>
+</div>
+
+<dialog class="share" id="share" aria-labelledby="share-t">
+  <h2 id="share-t">Your cocktail, ready for the photo</h2>
+  <p>Send it to the event chat or post it to your story.</p>
+  <img class="share-img" id="shareImg" alt="" width="1080" height="1350">
+  <div class="share-row"><button class="btn btn-ink" data-action="share-go">Share</button><button class="btn btn-line" data-action="share-save">Save image</button></div>
+  <button class="btn btn-line share-add" data-action="share-add">Add to my Barra</button>
+  <button class="share-x" data-action="share-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</dialog>
+
+<svg id="fly" aria-hidden="true"></svg>
+
+<script src="../../assets/bar-data.js?v=3"></script>
+<script src="../../assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="../../assets/mixer.js?v=1"></script>
+</body>
+</html>

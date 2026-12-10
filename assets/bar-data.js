@@ -35,7 +35,7 @@ const ING = {
   sandia:    {n:'Sandía', en:'Watermelon', c:'#F06A7A', g:'fruta', alc:0, d:2, a:0, src:'post', sh:'carafe'},
   cereza:    {n:'Cereza', en:'Cherry', c:'#B3143B', g:'fruta', alc:0, d:2, a:1, src:'post', sh:'jug'},
   jamaica:   {n:'Jamaica', en:'Hibiscus', c:'#9B1B4A', g:'fruta', alc:0, d:1, a:2, src:'post', sh:'carafe'},
-  tropical:  {n:'Frutos tropicales', en:'Tropical fruit', s:'Tropical', c:'#F7A35C', g:'fruta', alc:0, d:2, a:1, src:'post', sh:'jug'},
+  tropical:  {n:'Frutos tropicales', en:'Tropical fruit', s:'Tropical', sen:'Tropical', c:'#F7A35C', g:'fruta', alc:0, d:2, a:1, src:'post', sh:'jug'},
   pina:      {n:'Piña', en:'Pineapple', c:'#F4D35E', g:'fruta', alc:0, d:2, a:1, src:'foto', sh:'carafe'},
   fresa:     {n:'Fresa', en:'Strawberry', c:'#E5484D', g:'fruta', alc:0, d:2, a:1, src:'foto', sh:'jug'},
   naranja:   {n:'Naranja', en:'Orange', c:'#F59E2C', g:'fruta', alc:0, d:1, a:1, src:'foto', sh:'carafe'},
@@ -56,17 +56,18 @@ const ING = {
   angostura: {n:'Angostura', en:'Angostura', c:'#7A2E1E', g:'toque', alc:0, d:0, a:0, src:'supuesto', sh:'dropper'}
 };
 const GROUPS = [['licor','Destilados y vinos'],['aperitivo','Licores y aperitivos'],['mezcla','Mezcladores'],['fruta','Frutas y jugos'],['dulce','Para endulzar'],['toque','Toques']];
-const RIMS = {sal:{n:'Sal', en:'Salt', c:'#FFFFFF', src:'post'}, tajin:{n:'Tajín', en:'Tajín', c:'#C2452D', src:'supuesto'}, azucar:{n:'Azúcar', en:'Sugar', c:'#F6F1E4', src:'supuesto'}, no:{n:'Sin escarchado', en:'No rim', s:'Ninguno'}};
-const GARNISH = {limon:{n:'Rueda de limón', en:'Lime wheel', s:'Limón', src:'foto'}, naranja:{n:'Naranja seca', en:'Dried orange', s:'Naranja', src:'foto'}, pina:{n:'Gajo de piña', en:'Pineapple wedge', s:'Piña', src:'supuesto'}, fresa:{n:'Fresa', en:'Strawberry', src:'supuesto'}, cereza:{n:'Cereza', en:'Cherry', src:'supuesto'}, menta:{n:'Hierbabuena', en:'Mint sprig', src:'foto'}, romero:{n:'Romero', en:'Rosemary', src:'supuesto'}, pepino:{n:'Pepino', en:'Cucumber', src:'supuesto'}, no:{n:'Sin decoración', en:'No garnish', s:'Ninguna'}};
+const RIMS = {sal:{n:'Sal', en:'Salt', c:'#FFFFFF', src:'post'}, tajin:{n:'Tajín', en:'Tajín', c:'#C2452D', src:'supuesto'}, azucar:{n:'Azúcar', en:'Sugar', c:'#F6F1E4', src:'supuesto'}, no:{n:'Sin escarchado', en:'No rim', s:'Ninguno', sen:'None'}};
+const GARNISH = {limon:{n:'Rueda de limón', en:'Lime wheel', s:'Limón', sen:'Lime', src:'foto'}, naranja:{n:'Naranja seca', en:'Dried orange', s:'Naranja', sen:'Orange', src:'foto'}, pina:{n:'Gajo de piña', en:'Pineapple wedge', s:'Piña', sen:'Pineapple', src:'supuesto'}, fresa:{n:'Fresa', en:'Strawberry', src:'supuesto'}, cereza:{n:'Cereza', en:'Cherry', src:'supuesto'}, menta:{n:'Hierbabuena', en:'Mint sprig', sen:'Mint', src:'foto'}, romero:{n:'Romero', en:'Rosemary', src:'supuesto'}, pepino:{n:'Pepino', en:'Cucumber', src:'supuesto'}, no:{n:'Sin decoración', en:'No garnish', s:'Ninguna', sen:'None'}};
 
-/* Our rules until the owner sets them: the spirits each type takes, and the most alcohol in it (of 10 parts) */
+/* Our rules until the owner sets them: the spirits each type takes, and the most alcohol in it (of 10 parts).
+   n/s/art are the Spanish name, chip and article; en/enl/arten the English ones. */
 const KINDS = {
-  margarita:{n:'Margarita', en:'Margarita', base:'tequila', spirits:['tequila','mezcal'], alcMax:4, rim:true, art:'una margarita'},
-  sangria:  {n:'Sangría', en:'Sangría', base:'vino', spirits:['vino','vinoblanco','espumante'], alcMax:6, rim:false, art:'una sangría'},
-  vodka:    {n:'Con vodka', en:'Vodka', s:'Vodka', base:'vodka', spirits:['vodka','espumante'], alcMax:3, rim:true, art:'un coctel con vodka'},
-  ron:      {n:'Con ron', en:'Rum', s:'Ron', base:'ronblanco', spirits:['ronblanco','ronanejo','seco'], alcMax:3, rim:true, art:'un coctel con ron'},
-  ginebra:  {n:'Con ginebra', en:'Gin', s:'Ginebra', base:'ginebra', spirits:['ginebra','espumante'], alcMax:3, rim:false, art:'un coctel con ginebra'},
-  soda:     {n:'Sin alcohol', en:'Alcohol-free', base:'soda', spirits:[], alcMax:0, rim:true, art:'un coctel sin alcohol'}
+  margarita:{n:'Margarita', en:'Margarita', enl:'Margarita', arten:'a margarita', base:'tequila', spirits:['tequila','mezcal'], alcMax:4, rim:true, art:'una margarita'},
+  sangria:  {n:'Sangría', en:'Sangría', enl:'Sangría', arten:'a sangría', base:'vino', spirits:['vino','vinoblanco','espumante'], alcMax:6, rim:false, art:'una sangría'},
+  vodka:    {n:'Con vodka', en:'Vodka', enl:'Vodka cocktail', arten:'a vodka cocktail', s:'Vodka', base:'vodka', spirits:['vodka','espumante'], alcMax:3, rim:true, art:'un coctel con vodka'},
+  ron:      {n:'Con ron', en:'Rum', enl:'Rum cocktail', arten:'a rum cocktail', s:'Ron', base:'ronblanco', spirits:['ronblanco','ronanejo','seco'], alcMax:3, rim:true, art:'un coctel con ron'},
+  ginebra:  {n:'Con ginebra', en:'Gin', enl:'Gin cocktail', arten:'a gin cocktail', s:'Ginebra', base:'ginebra', spirits:['ginebra','espumante'], alcMax:3, rim:false, art:'un coctel con ginebra'},
+  soda:     {n:'Sin alcohol', en:'Alcohol-free', enl:'Alcohol-free', arten:'an alcohol-free drink', base:'soda', spirits:[], alcMax:0, rim:true, art:'un coctel sin alcohol'}
 };
 /* Liqueurs and aperitivos go in every type with alcohol, and count toward its limit */
 const LIQUEURS = Object.keys(ING).filter(id => ING[id].g === 'aperitivo');

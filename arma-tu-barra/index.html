@@ -73,11 +73,11 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 .bottles{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));row-gap:4px}
 .bt{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 2px;border-radius:3px;color:var(--paper);-webkit-touch-callout:none}
 .bt::after{content:'';position:absolute;left:0;right:0;top:101px;height:5px;background:linear-gradient(#E6E6E4,#8F8F8D);box-shadow:0 -12px 16px -8px rgba(255,255,255,.28)}
-.bt .bot{display:block;width:46px;height:auto;overflow:visible;transform-origin:50% 96%;transition:transform .18s var(--ease),opacity .2s}
+.bt .bot{display:block;width:46px;height:auto;overflow:visible;transform-origin:50% 96%;transform:translateY(var(--lift,0px)) rotate(calc(var(--sway,0deg)*var(--k,1) + var(--lean,0deg)));transition:transform .18s var(--ease),opacity .2s,filter .12s}
 .bt-n{min-height:2.3em;margin-top:9px;padding:0 3px;font-size:11px;font-weight:500;line-height:1.15;text-align:center;color:#D9D9D4}
 .bt .n{position:absolute;top:2px;right:3px;z-index:1;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;line-height:20px;text-align:center}
 .bt .n:empty{display:none}
-.bt:active .bot{transform:translateY(-3px)}
+.bt:active .bot{--lift:-3px}
 .bt.off .bot{opacity:.34;filter:grayscale(1)}
 .bt.off .bt-n{color:#6E6E68}
 .bt.out .bot{opacity:.14}
@@ -181,8 +181,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 
 @media (hover:hover) and (pointer:fine){
   .tab:hover,.kind:hover,.card .chip:hover{border-color:var(--ink)}
-  .bt:not(.off):not(.out):hover .bot{transform:translateY(-5px)}
-  .fiesta .bt:not(.out):hover .bot{transform:translateY(-5px) rotate(var(--lean,0deg))}
+  .bt:not(.off):not(.out):hover .bot{--lift:-5px}
   .preset:not([aria-pressed="true"]):hover{background:var(--steel-2)}
   .btn-ink:hover{background:#2A2A27}
   .slot .x:hover{color:var(--paper);background:#3A3A36}
@@ -192,7 +191,6 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
   .card .chip{min-height:44px}
   .kind{height:44px}
 }
-.fiesta .bt .bot{transform:rotate(var(--lean,0deg))}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -250,6 +248,56 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
   .ftag{top:40px;right:var(--pad)}
   .barra{display:none}
 }
+/* =====================  The playful layer  ===================== */
+@property --wash{syntax:'<color>';inherits:true;initial-value:#EDEDEB}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#F4F4F2}
+@property --wall-light{syntax:'<color>';inherits:true;initial-value:#1D1D1B}
+.work{transition:--wash .7s var(--ease),--glow .7s var(--ease),--wall-light .9s var(--ease)}
+.stage{background:radial-gradient(56% 50% at 50% 54%,var(--glow),rgba(255,255,255,0) 74%),var(--wash)}
+.wall{background:linear-gradient(var(--wall-light),var(--ink) 260px)}
+.intro-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:6px}
+.intro-side .lede{padding-bottom:0}
+.fsw{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 6px;border-radius:20px;border:1px solid var(--rule);background:var(--paper);font-size:15px;font-weight:600}
+.fsw-track{position:relative;width:40px;height:24px;border-radius:12px;background:var(--steel);transition:background-color .2s}
+.fsw-dot{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(14,14,12,.3);transition:transform .22s var(--ease)}
+.fsw[aria-checked="true"] .fsw-track{background:var(--ink)}
+.fsw[aria-checked="true"] .fsw-dot{transform:translateX(16px)}
+.fsw:disabled{opacity:.5;cursor:not-allowed}
+.lever-hit{position:absolute;z-index:3;border-radius:8px;cursor:grab;touch-action:none}
+.lever-hit:active{cursor:grabbing}
+.lever-hit[hidden]{display:none}
+#glass .stk-t{font-family:var(--sans);font-size:15px;font-weight:600;fill:#FFFFFF}
+#glass .tap-l{font-family:var(--sans);font-size:18px;font-weight:600;fill:var(--ink)}
+.stage.shaking #glass{touch-action:none;cursor:grab}
+.bt:nth-child(3n) .bot{--k:.7}
+.bt:nth-child(3n+1) .bot{--k:1.2}
+.bt::before{content:'';position:absolute;top:26px;right:-5px;z-index:1;width:10px;height:10px;opacity:0;pointer-events:none;
+  background:linear-gradient(#fff,#fff) 50% 0/1.5px 4px no-repeat,linear-gradient(#fff,#fff) 0 60%/4px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 60%/4px 1.5px no-repeat}
+.wall.clink .bt:nth-child(odd)::before{animation:clink .34s var(--ease)}
+@keyframes clink{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.35)}}
+.bt.lit .bot{filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) brightness(1.3)}
+.bt.pick .bot{filter:drop-shadow(0 0 10px rgba(255,255,255,.95))}
+.bt.pick .bt-n{color:#FFFFFF}
+.stage-actions .share-b{display:inline-flex;align-items:center;gap:8px}
+.chip-roll{border-style:dashed!important}
+dialog.share{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:20px;border:0;border-radius:6px;background:var(--paper);color:var(--ink);overflow:auto}
+dialog.share::backdrop{background:rgba(14,14,12,.62)}
+.share h2{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;padding-right:44px}
+.share p{font-size:14px;color:var(--fg-2);margin-top:4px}
+.share-img{display:block;width:100%;height:auto;aspect-ratio:4/5;margin:14px 0;border-radius:4px;background:var(--steel-2);box-shadow:0 12px 30px -12px rgba(14,14,12,.5)}
+.share[open] .share-img{animation:deal .6s cubic-bezier(.34,1.4,.64,1)}
+@keyframes deal{from{transform:translateY(40px) rotate(-7deg) scale(.86);opacity:0}}
+.share-row{display:flex;gap:8px}
+.share-row .btn{flex:1}
+.share-add{width:100%;margin-top:8px}
+.share [hidden]{display:none!important}
+.share-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+@media (hover:hover) and (pointer:fine){ .share-x:hover{background:var(--steel-2)} .fsw:hover{border-color:var(--ink)} }
+@media (max-width:760px){
+  .stage-actions{gap:6px}
+  .stage-actions .btn{padding:0 14px}
+}
+@media (max-width:360px){ .share-b span{display:none} .share-b{padding:0 13px} }
 </style>
 </head>
 <body data-page="mixer" data-home="../">
@@ -278,7 +326,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 <main id="main" tabindex="-1">
   <section class="intro">
     <h1>Arma tu <span class="box">Barra.</span></h1>
-    <p class="lede">Cada llave de tu barra sirve un coctel. Elige de la carta o crea el tuyo; lo preparamos en barril y llega listo a tu evento.</p>
+    <div class="intro-side"><p class="lede">Cada llave de tu barra sirve un coctel. Elige de la carta o crea el tuyo; lo preparamos en barril y llega listo a tu evento.</p><button class="fsw" id="fsw" role="switch" aria-checked="true" data-action="fiesta"><span class="fsw-track" aria-hidden="true"><span class="fsw-dot"></span></span>Modo fiesta</button></div>
   </section>
 
   <section class="work" id="work" aria-label="Mezclador">
@@ -293,6 +341,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
     <div class="stage">
       <div class="stage-top"><p class="stage-title" id="stageTitle"></p><p class="fill" id="fill"></p></div>
       <div class="glass-wrap"><svg id="glass" viewBox="0 0 470 340" role="img" aria-label="El vaso con tu coctel"></svg></div>
+      <button class="lever-hit" id="leverHit" data-action="surprise" aria-label="Sorpréndeme: jala la llave y te armamos un coctel" hidden></button>
       <div class="meter" aria-hidden="true"><span>Ácido</span><div class="track"><span class="ok"></span><span class="mk" id="mk"></span></div><span>Dulce</span></div>
       <p class="hint" id="hint" aria-live="polite"></p>
       <div class="stage-actions" id="stageActions"></div>
@@ -325,15 +374,25 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
   <button class="btn btn-paper" data-action="quote">Cotizar</button>
 </div>
 
+<dialog class="share" id="share" aria-labelledby="share-t">
+  <h2 id="share-t">Tu coctel, listo para la foto</h2>
+  <p>Mándalo al chat del evento o súbelo a tu historia.</p>
+  <img class="share-img" id="shareImg" alt="" width="1080" height="1350">
+  <div class="share-row"><button class="btn btn-ink" data-action="share-go">Compartir</button><button class="btn btn-line" data-action="share-save">Guardar imagen</button></div>
+  <button class="btn btn-line share-add" data-action="share-add">Agregar a mi Barra</button>
+  <button class="share-x" data-action="share-close" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</dialog>
+
 <svg id="fly" aria-hidden="true"></svg>
 
 <script src="../assets/bar-data.js?v=2"></script>
 <script src="../assets/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script>
-/* Arma tu Barra, motion pass 2: the back-bar wall, bottles that float over and pour,
-   ml and oz on every part, drafts that survive the tabs, a new shake, the bottle flip
-   and the ¡Salud! moment, plus an over-the-top layer for review behind ?modo=fiesta. */
+/* Arma tu Barra, the playful mixer (locked in 2026-12-10). On top of the motion-pass-2 engine:
+   the tap becomes a lever that builds a surprise drink, the drink's colour fills the bar,
+   the host can shake it by hand (or phone), a name sticker on the glass, a drink card to
+   share, bottles that sway with the scroll, and fiesta on by default behind a switch. */
 
 /* The pantry, the rules and the menu live in ../assets/bar-data.js, shared with the home page. */
 
@@ -422,8 +481,8 @@ function setParts(id, delta){
   else { row[1]=Math.max(0,row[1]+delta); if(row[1]<=0) S.parts=S.parts.filter(r=>r!==row); markUnmixed(); }
 }
 
-let flashMsg=null, flashT=0;
-function flash(m, ms=3600){ flashMsg=m; clearTimeout(flashT); flashT=setTimeout(()=>{flashMsg=null; renderHint();}, ms); renderHint(); }
+let flashMsg=null, flashT=0, flashAct=null;
+function flash(m, ms=3600, act=null){ flashMsg=m; flashAct=act; clearTimeout(flashT); flashT=setTimeout(()=>{flashMsg=null; flashAct=null; renderHint();}, ms); renderHint(); }
 
 /* =====================================================================
    The glass: one SVG built once, redrawn from the view state V on GSAP's
@@ -432,9 +491,10 @@ function flash(m, ms=3600){ flashMsg=m; clearTimeout(flashT); flashT=setTimeout(
    ===================================================================== */
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => RM.matches;
-const FIESTA_ASKED = /(?:^|[?&])modo=fiesta(?:&|$)/.test(location.search);
-const fiesta = () => FIESTA_ASKED && !reduced();
-const haptic = p => { if(fiesta() && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} };
+/* Fiesta is on unless the visitor switches it off; reduced motion always turns it off */
+let FIESTA_ON = (() => { try{ return localStorage.getItem('eot-fiesta')!=='0'; }catch(e){ return true; } })();
+const fiesta = () => FIESTA_ON && !reduced();
+const haptic = p => { if(fiesta() && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) try{ navigator.vibrate(p); }catch(e){} };   // only after a real tap: review links would only log blocked calls
 const G = {x0:110, top:104, w:180, taper:24, floor:296, fillTop:128}; G.cx=G.x0+G.w/2;
 let emptyShown=null;
 const UNIT = (G.floor-G.fillTop)/MAX;
@@ -445,7 +505,7 @@ const svg = $('#glass'), fly = $('#fly');
 
 const V = {
   order:[], disp:{}, fillK:1, freeze:false, mix:0, labelsO:1, wave:0, phase:0, foam:0,
-  cup:{dy:0}, tap:{y:0,o:1,pull:0},
+  cup:{dy:0}, tap:{x:0,y:0,o:1,pull:0,wig:0}, burst:0, stk:{o:0,s:1,r:-3,fit:1},
   st:{on:false, c:'#fff', ft:0, fb:0},
   sk:{x:0, y:0, r:0, a:0, ph:0},
   tin:{y:-260, r:0}, frost:0, impact:0, swirl:0, swA:0, nudge:0,
@@ -454,6 +514,12 @@ const V = {
 };
 const ICE = [{dx:-38,sz:24,rot:14},{dx:2,sz:27,rot:-9},{dx:36,sz:22,rot:24}];
 let phase='compone', sceneTl=null, idle=0, shaking=false;
+/* Versión lúdica: the lever, the surprise, the hand shake, the sticker, the swaying wall */
+const TAPX=180, TAPY=26;
+let SR=null, washKey='', stkName=null, stkVis=false, leverKey='', dragEnded=false, levSuppress=false, coached=false, motionOK=false, lastAct=0, wiggles=0, drag=null, lev=null;
+const SK={on:false, left:0, hand:false, energy:0, total:0, F:false, g:false, lastHit:0};
+let swayX=0, swayV=0, scrollVel=0, lastSwayDir=0;
+const WASH0=hex2lin('#F2F2F0'), WHITE_L=hex2lin('#FFFFFF'), WALL0=hex2lin('#1D1D1B');
 const kick = () => { idle=0; };
 const drops=[], spray=[], bubbles=[], grains=[], fx=[], fog=[], sparks=[];
 let dropT=0, bubbleT=0, emitT=0, ambT=0;
@@ -481,7 +547,8 @@ function initScene(){
   <line x1="40" y1="${G.floor+22}" x2="430" y2="${G.floor+22}" stroke="#BCBCBB" stroke-width="2"/>
   <g id="tap">
     <rect x="138" y="34" width="124" height="12" rx="3" fill="url(#steel)" stroke="#0E0E0C" stroke-width="2"/>
-    <g id="handle"><rect x="193.5" y="3" width="13" height="27" rx="5.5" fill="#0E0E0C"/><rect x="198" y="26" width="4" height="9" fill="#0E0E0C"/></g>
+    <g id="tapLbl" opacity="0"><text class="tap-l" x="200" y="-12" text-anchor="middle">Sorpréndeme</text></g>
+    <g id="handle"><rect x="192" y="0" width="16" height="30" rx="6" fill="#0E0E0C"/><rect x="196.5" y="6" width="7" height="8" fill="#FFFFFF"/><rect x="198" y="26" width="4" height="9" fill="#0E0E0C"/></g>
     <rect x="195" y="29" width="10" height="6" rx="1" fill="url(#steel)" stroke="#0E0E0C" stroke-width="1.5"/>
     <path d="M194.5 46 h11 v13 q0 7 -4 9 h-3 q-4 -2 -4 -9 z" fill="url(#steel)" stroke="#0E0E0C" stroke-width="2" stroke-linejoin="round"/>
   </g>
@@ -495,6 +562,7 @@ function initScene(){
       <path d="${outline}" fill="none" stroke="#0E0E0C" stroke-width="3.5" stroke-linejoin="round"/>
       <line x1="${wallX(G.floor,-1)+3}" y1="${G.floor+2}" x2="${wallX(G.floor,1)-3}" y2="${G.floor+2}" stroke="#0E0E0C" stroke-width="1.5"/>
       <polygon id="rim" points="${wallX(G.top,-1)-2},${G.top} ${(wallX(rb,-1)-2).toFixed(1)},${rb} ${(wallX(rb,1)+2).toFixed(1)},${rb} ${wallX(G.top,1)+2},${G.top}" fill="url(#grain)" stroke="#0E0E0C" stroke-width="1.5" stroke-linejoin="round" clip-path="url(#rimClip)" opacity="0"/>
+      <g id="sticker" opacity="0"><rect id="stkR" x="-40" y="-15" width="80" height="26" fill="#0E0E0C"/><text id="stkT" class="stk-t" x="0" y="5" text-anchor="middle"></text></g>
       <g id="garn"></g>
       <g id="amb"></g>
       <g id="spray"></g>
@@ -510,7 +578,7 @@ function initScene(){
   <path id="streamO" fill="none" stroke="#0E0E0C" stroke-linecap="round" opacity="0"/><path id="stream" fill="none" stroke-linecap="round" opacity="0"/>
   <g id="grains"></g>
   <g id="labels"></g>
-  <text id="emptyMsg" class="lbl2" x="${G.cx}" y="${G.floor-104}" text-anchor="middle"></text>`; emptyShown=null;
+  <text id="emptyMsg" class="lbl2" x="${G.cx}" y="${G.floor-104}" text-anchor="middle"></text>`; emptyShown=null; stkName=null; stkVis=false;
   fly.innerHTML='<path id="flySO" fill="none" stroke="#0E0E0C" stroke-linecap="round" opacity="0"/><path id="flyS" fill="none" stroke-linecap="round" opacity="0"/><g id="flyB"></g><g id="flyFx"></g><g id="flyTop"></g>';
 }
 
@@ -582,7 +650,7 @@ function syncInstant(){
   V.ice.o=total()>0?1:0; V.ice.c.forEach(c=>c.k=0);
   setRim(S.rim); Object.assign(V.rim, {o:S.rim!=='no'?1:0, w:1});
   setGarn(S.gar); Object.assign(V.gar, {y:0, r:0, sy:1, o:(S.gar!=='no' && total()>0)?1:0});
-  Object.assign(V.tap, {y:S.mode==='carta'?0:-96, o:S.mode==='carta'?1:0, pull:0});
+  Object.assign(V.tap, {x:S.mode==='carta'?0:TAPX, y:S.mode==='carta'?0:TAPY, o:1, pull:0, wig:0}); V.burst=0; V.stk.o=0; stkVis=false;
   V.st.on=false; [drops,spray,grains,fx,fog,sparks].forEach(a=>a.length=0); kick();
 }
 /* Run a scene timeline; a new one finishes the previous, so the state never splits */
@@ -591,7 +659,7 @@ function scene(tl){
   sceneTl=tl; if(reduced()) tl.progress(1);
   return tl;
 }
-function finishScene(){ if(sceneTl && sceneTl.isActive()) sceneTl.progress(1); }
+function finishScene(){ finishSurprise(); if(sceneTl && sceneTl.isActive()) sceneTl.progress(1); if(SK.on) endShakeLoop(true); }
 const TL = vars => gsap.timeline({onUpdate:kick, ...vars});
 
 /* ---------- particles ---------- */
@@ -658,6 +726,7 @@ function flyIn(f){
     .add(()=>{ Object.assign(FS,{on:true, id:f.id, ft:0, fb:0}); }, '-=.06')
     .to(FS,{fb:1, duration:.1, ease:'power1.in'})
     .add(()=>{ if(P && P.id===f.id) P.flowing=true; });
+  if(P && P.id===f.id && P.fast) tl.timeScale(1.8);
   f.tl=tl; if(reduced()) tl.progress(1);
 }
 function sendBack(f){
@@ -673,9 +742,10 @@ function sendBack(f){
 let lastLive=0, P=null, waveTw=null;
 function settle(a){ if(waveTw) waveTw.kill(); V.wave=Math.max(V.wave,a); waveTw=gsap.to(V,{wave:0, duration:1.1, ease:'power2.out', onUpdate:kick}); if(reduced()) waveTw.progress(1); }
 function step(dt, now){
+  stepWhimsy(dt);
   // Pouring: the model fills at RATE parts a second once the stream lands
   if(P && P.flowing){
-    let amt=RATE*dt; if(P.quota) amt=Math.min(amt, P.quota-P.poured);
+    let amt=RATE*(P.fast||1)*dt; if(P.quota) amt=Math.min(amt, P.quota-P.poured);
     const got = amt>0 ? pour(P.id, amt) : 0; P.poured+=got;
     dropT-=dt; if(dropT<=0){ dropT=.06; splash(G.cx+2, surfaceY(), ING[P.id].c, 2); }
     if(ING[P.id].fizz && !reduced()){ bubbleT-=dt; if(bubbleT<=0){ bubbleT=.07; bubble(); } }
@@ -769,7 +839,7 @@ function draw(now){
       <text class="lbl" x="${G.x0+G.w+50}" y="${(l.ly-1).toFixed(1)}">${ING[l.id].n}</text><text class="lbl2" x="${G.x0+G.w+50}" y="${(l.ly+15).toFixed(1)}">${partsWord(v)} · ${ml(v)} ml</text>`; });
   }
   const lg=$('#labels'); lg.innerHTML=lab; lg.setAttribute('opacity', lo.toFixed(3));
-  const foam=$('#foam'); foam.setAttribute('y',(surf-2).toFixed(1)); foam.setAttribute('opacity',(tot>.2?V.foam*.9:0).toFixed(3));
+  const foam=$('#foam'), fh=8*Math.max(1,V.foam); foam.setAttribute('y',(surf-2-(fh-8)*.5).toFixed(1)); foam.setAttribute('height',fh.toFixed(1)); foam.setAttribute('rx',(fh/2).toFixed(1)); foam.setAttribute('opacity',(tot>.2?Math.min(1,V.foam)*.9:0).toFixed(3));
   $('#drops').innerHTML=drops.map(d=>`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}" fill="${d.c}" stroke="#0E0E0C" stroke-width=".6"/>`).join('');
   $('#spray').innerHTML=spray.map(d=>`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}" fill="${d.c}" stroke="#0E0E0C" stroke-width=".6"/>`).join('');
   $('#bubbles').innerHTML=bubbles.map(b=>`<circle cx="${(b.x+Math.sin(b.ph)*1.5).toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".85"/>`).join('');
@@ -783,8 +853,9 @@ function draw(now){
   if(V.st.on && V.st.fb>V.st.ft){ setStream(st, so, curvePts([G.cx,67],[G.cx,(67+surf)/2],[G.cx,surf],V.st.ft,V.st.fb), V.st.c, 5.5+Math.sin(now*.025)*.8); }
   else { st.setAttribute('opacity','0'); so.setAttribute('opacity','0'); }
   // Tap
-  $('#tap').setAttribute('transform', `translate(0 ${V.tap.y.toFixed(1)})`); $('#tap').setAttribute('opacity', V.tap.o.toFixed(3));
-  $('#handle').setAttribute('transform', `rotate(${(-30*V.tap.pull).toFixed(2)} 200 34)`);
+  $('#tap').setAttribute('transform', `translate(${V.tap.x.toFixed(1)} ${V.tap.y.toFixed(1)})`); $('#tap').setAttribute('opacity', V.tap.o.toFixed(3));
+  $('#handle').setAttribute('transform', `rotate(${(-30*V.tap.pull+V.tap.wig).toFixed(2)} 200 34)`);
+  $('#tapLbl').setAttribute('opacity', Math.max(0,Math.min(1,V.tap.x/TAPX*1.6-.6)).toFixed(2));
   // The shaker: glass and tin move as one, smeared while they shake
   const sk=V.sk, rad=sk.r*Math.PI/180, ax=Math.sin(rad), ay=-Math.cos(rad), off=sk.a*Math.sin(sk.ph);
   const tx=sk.x+off*ax, ty=sk.y+off*ay+V.cup.dy;
@@ -805,8 +876,9 @@ function draw(now){
   const [px,py]=garnPivot(V.gar.id), sprig=V.gar.id==='menta'||V.gar.id==='romero', gc=sprig?[px,py-14]:[GX,GY];
   const gg=$('#garn'); gg.setAttribute('opacity', V.gar.o.toFixed(3));
   gg.setAttribute('transform', `translate(0 ${V.gar.y.toFixed(1)}) rotate(${V.gar.r.toFixed(1)} ${gc[0]} ${gc[1]}) translate(${px} ${py}) scale(1 ${V.gar.sy.toFixed(3)}) translate(${-px} ${-py})`);
-  const em=(tot<.01 && !FS.on && S.mode==='crear' && !V.freeze) ? (S.kind?'Toca una botella|para servir':'Elige un tipo|de coctel') : '';
+  const em=(tot<.01 && !FS.on && S.mode==='crear' && !V.freeze && !SR) ? (S.kind?'Toca una botella|o jala la llave':'Elige un tipo|de coctel') : '';
   if(em!==emptyShown){ emptyShown=em; $('#emptyMsg').innerHTML=em ? em.split('|').map((t,i)=>`<tspan x="${G.cx}" dy="${i?'1.3em':0}">${t}</tspan>`).join('') : ''; }
+  drawWhimsy(tot, mixL);
   drawFly(now);
 }
 /* The page-wide overlay: bottles in flight, their stream, confetti */
@@ -923,7 +995,7 @@ function morphTl(){
   tl.to(V,{mix:S.mixed?1:0, duration:.35},0).to(V,{labelsO:S.mixed?0:1, duration:.25},0);
   return tl;
 }
-const tapTo = show => TL().to(V.tap,{y:show?0:-96, o:show?1:0, duration:.28, ease:show?'power2.out':'power2.in'});
+const tapTo = show => TL().to(V.tap,{x:show?0:TAPX, y:show?0:TAPY, o:1, duration:.42, ease:'power3.inOut'});   // to the glass for a classic, aside as the lever
 /* A classic from the menu: ice, rim, poured from Elixir's tap, garnished, then shown layer by layer */
 function buildPreset(){
   const tl=TL(); V.freeze=true; phase='llave'; renderReadouts();
@@ -932,7 +1004,7 @@ function buildPreset(){
   if(V.gar.o>0) tl.add(garnLift(),0);
   if(had) tl.to(V,{labelsO:0, duration:.14},0).to(V,{fillK:0, duration:.32, ease:'power2.in'},.05);
   if(V.ice.o>0) tl.to(V.ice,{o:0, duration:.2},.1);
-  if(V.tap.o<1) tl.add(tapTo(true), had?.1:0);
+  if(V.tap.x>1 || V.tap.o<1) tl.add(tapTo(true), had?.1:0);
   tl.add(()=>{ V.order=S.parts.map(r=>r[0]); V.disp=Object.fromEntries(S.parts.map(([id,v])=>[id,v])); V.fillK=0; V.mix=1; V.labelsO=0; V.st.on=false; setGarn(S.gar); V.gar.o=0; });
   const t0=tl.duration();
   tl.add(iceDropTl(), t0);
@@ -976,27 +1048,42 @@ function shake(){
   } else {
     tl.to(V.sk,{y:-44, r:-32, duration:.22, ease:'back.out(1.4)'},t); t+=.18;
   }
-  tl.add(()=>{ shaking=true; haptic(F?[30,40,30,40,30,40,30]:0); },t)
-    .to(V.sk,{a:F?15:12, duration:.1},t)
-    .to(V,{frost:1, duration:.9, ease:'power1.in'},t)
-    .to(V,{mix:.85, duration:.8, ease:'power1.inOut'},t);
-  if(F) tl.to(V,{nudge:1, duration:.08},t).to(V,{nudge:0, duration:.25},t+.72);
-  t+=.88;
-  tl.to(V.sk,{a:0, duration:.12},t).add(()=>{ shaking=false; },t+.12)
-    .to(V.sk,{y:0, r:0, duration:.26, ease:'power2.in'},t+.06)
-    .to(V.cup,{dy:3, duration:.05, yoyo:true, repeat:1},t+.32);
-  t+=.42;
+  tl.add(()=>startShake(F, g), t);
+  $('.stage').classList.add('shaking');
+  return scene(tl);
+}
+/* Versión lúdica: the shake runs while the hand (or the phone) keeps going; alone, it shakes for a beat */
+function startShake(F, g){
+  Object.assign(SK,{on:true, left:(!coached && matchMedia('(pointer:coarse)').matches)?1.8:.95, hand:false, energy:0, total:0, F, g});
+  shaking=true; haptic(F?[30,40,30,40,30,40,30]:0);
+  gsap.to(V.sk,{a:F?15:12, duration:.1, onUpdate:kick});
+  if(F){ gsap.to(V,{nudge:1, duration:.08, onUpdate:kick}); gsap.to(V,{nudge:0, duration:.25, delay:.72, onUpdate:kick}); }
+  if(reduced()){ endShakeLoop(true); kick(); return; }   // no hand-shake under reduced motion, so no coaching either
+  if(!coached){ coached=true; coach(); }
+  kick();
+}
+function endShakeLoop(instant){
+  if(!SK.on) return; SK.on=false; SK.hand=false; drag=null;
+  $('.stage').classList.remove('shaking');
+  gsap.killTweensOf(V.sk); gsap.killTweensOf(V,'nudge'); V.nudge=0;
+  const tl=TL(), F=SK.F, mixC=mixColor(viewParts()), foamK=Math.min(2.4, 1+SK.energy*.1);
+  tl.to(V.sk,{a:0, duration:.12},0).add(()=>{ shaking=false; },.12)
+    .to(V.sk,{x:0, y:0, r:0, duration:.26, ease:'power2.in'},.06)
+    .to(V.cup,{dy:3, duration:.05, yoyo:true, repeat:1},.32);
+  const t=.42;
   tl.to(V.tin,{r:-7, duration:.1, ease:'power2.out'},t)
     .to(V.tin,{y:-280, r:24, duration:.44, ease:'power3.out'},t+.1)
-    .add(()=>{ puff(mixC, F?16:8); haptic(12); },t+.1)
+    .add(()=>{ puff(mixC, F?16+Math.min(20,SK.energy):8); haptic(12); },t+.1)
     .set(V,{swirl:1},t+.12).to(V,{swirl:0, duration:1.05, ease:'power1.out'},t+.12)
     .to(V,{mix:1, duration:.7, ease:'power2.out'},t+.12)
-    .set(V,{foam:1},t+.12).to(V,{foam:0, duration:1.6, ease:'power1.in'},t+.12)
+    .set(V,{foam:foamK},t+.12).to(V,{foam:0, duration:1.6+foamK*.7, ease:'power1.in'},t+.12)
     .to(V,{wave:2.4, duration:.1},t+.12).to(V,{wave:0, duration:1.1, ease:'power2.out'},t+.22)
+    .set(V,{burst:1},t+.12).to(V,{burst:0, duration:1.5, ease:'power2.out'},t+.12)
     .set(V,{frost:0},t+.6);
-  if(F) tl.add(()=>{ const q=glassPt(G.cx, G.top); confetti(q.x, q.y, 22); },t+.16);
-  if(g) tl.add(garnDrop(V.gar.id),t+.32);
-  return scene(tl);
+  if(F) tl.add(()=>{ const q=glassPt(G.cx, G.top); confetti(q.x, q.y, 22+Math.min(24,SK.energy*2)); },t+.16);
+  if(SK.g) tl.add(garnDrop(V.gar.id),t+.32);
+  if(SK.energy>=6) tl.add(()=>flash(SK.energy>=14?'¡Eso es agitar! Quedó bien espumoso.':'Bien agitado: más espuma.'),t+.5);
+  scene(tl); if(instant) tl.progress(1);
 }
 function unmix(){ return scene(TL().to(V,{mix:0, duration:.45, ease:'power2.inOut'}).to(V,{labelsO:1, duration:.3},'-=.2')); }
 
@@ -1023,16 +1110,17 @@ function releasePour(){
   else endPour();
 }
 function endPour(){
-  if(!P) return; const id=P.id; P=null; S.pouring=null;
+  if(!P) return; const id=P.id, done=P.done, fast=P.fast; P=null; S.pouring=null;
   const row=S.parts.find(r=>r[0]===id); if(row){ row[1]=Math.max(.5,Math.round(row[1]*2)/2); if(total()>MAX) row[1]-=total()-MAX; }
   gsap.to(FS,{ft:1, duration:.13, ease:'power2.in', onUpdate:kick, onComplete:()=>{ FS.on=false; }});
   const f=FL.get(id);
   if(f){ if(f.tl) f.tl.kill(); f.tl=gsap.timeline({onUpdate:kick}).to(f,{p:0, r:68, duration:.22, ease:'power2.out'});
-    if(reduced()){ f.tl.progress(1); FS.on=false; sendBack(f); } else f.back=gsap.delayedCall(.9, ()=>sendBack(f)); }
+    if(reduced()){ f.tl.progress(1); FS.on=false; sendBack(f); } else f.back=gsap.delayedCall(fast?.15:.9, ()=>sendBack(f)); }
   settle(2.4);
   // first liquid in a glass with a garnish picked: drop it in
   if(S.gar!=='no' && total()>0 && V.gar.o<.01){ if(V.gar.id!==S.gar) setGarn(S.gar); scene(TL({delay:.3}).add(garnDrop(S.gar))); }
   renderLive();
+  if(done) done();
 }
 function nudge(el){ if(!el || reduced()) return; gsap.fromTo(el,{x:0},{keyframes:{x:[-6,6,-4,3,0]}, duration:.34, ease:'none', clearProps:'transform'}); }
 
@@ -1124,14 +1212,14 @@ function renderHint(){
   else {
     const k=K(), t=total(), b=balance();
     if(!k) m='Elige un tipo de coctel para empezar.';
-    else if(k.spirits.length && !S.parts.some(([id])=>k.spirits.includes(id) && ING[id].g==='licor')) { const l=listEs(k.spirits.filter(id=>ING[id].g==='licor' && id!=='espumante')).toLowerCase(), i=l.lastIndexOf(' y '); m=`Empieza por la base: ${i<0?l:l.slice(0,i)+' o '+l.slice(i+3)}.`; }
+    else if(k.spirits.length && !S.parts.some(([id])=>k.spirits.includes(id) && ING[id].g==='licor')) { const l=listEs(k.spirits.filter(id=>ING[id].g==='licor' && id!=='espumante')).toLowerCase(), i=l.lastIndexOf(' y '); m=`Empieza por la base: ${i<0?l:l.slice(0,i)+' o '+l.slice(i+3)}.${t?'':' ¿Sin idea? Jala la llave.'}`; }
     else if(t<6) m=`Sigue sirviendo: faltan ${partsWord(6-t)} (${ml(6-t)} ml) para un vaso completo.`;
     else if(b<-.6) m='Quedó ácido. Suavízalo con un endulzante o una fruta dulce.';
     else if(b>1.4) m='Quedó dulce. Equilíbralo con un poco de limón.';
     else if(!S.mixed) m='Buen balance. Mézclalo para ver el color final.';
     else m='Listo. Ponle nombre y agrégalo a tu Barra.';
   }
-  el.innerHTML=`<i aria-hidden="true">i</i><span>${m}</span>`+(undo?'<button class="undo" data-action="undo">Deshacer</button>':'');
+  el.innerHTML=`<i aria-hidden="true">i</i><span>${m}</span>`+(undo?'<button class="undo" data-action="undo">Deshacer</button>':'')+(flashMsg&&flashAct?`<button class="undo" data-action="${flashAct.action}">${flashAct.label}</button>`:'');
 }
 function suggestions(){
   const k=K(); if(!k||!S.parts.length) return [];
@@ -1154,7 +1242,7 @@ function renderCard(){
     h+=`<input class="name" value="${p.n}" readonly aria-label="Nombre"><p class="desc">${p.d}</p>`;
   } else {
     h+=`<input class="name" id="name" placeholder="Ponle nombre" value="${S.name.replace(/"/g,'&quot;')}" maxlength="28" aria-label="Nombre del coctel en tu Barra">`;
-    const sg=suggestions(); if(sg.length) h+=`<div class="sugs">${sg.map(s=>`<button class="chip" data-name="${s}">${s}</button>`).join('')}</div>`;
+    const sg=suggestions(); if(sg.length) h+=`<div class="sugs">${sg.map(s=>`<button class="chip" data-name="${s}">${s}</button>`).join('')}<button class="chip chip-roll" data-action="rename">Otro nombre</button></div>`;
   }
   h+=`<p class="step">${ro?'La receta':'Tu receta'}</p>`;
   h+= S.parts.length ? `<ul class="rows">${S.parts.map(([id,v]) => `<li><span class="dot" style="background:${ING[id].c}"></span><span>${ING[id].n}</span><span class="ml">${ml(v)} ml</span><span class="qty"><button data-dec="${id}" aria-label="Menos ${ING[id].n}">−</button><b>${fmt(v)}</b><button data-inc="${id}" aria-label="Más ${ING[id].n}">+</button></span></li>`).join('')}</ul><p class="unit">1 parte = ${PART_ML} ml (½ oz)</p>` : `<p class="desc">Todavía no has servido nada.</p>`;
@@ -1172,9 +1260,11 @@ function renderCard(){
   el.innerHTML=h+'</div>';
   const n=$('#name'); if(n) n.addEventListener('input', e => { S.name=e.target.value; kick(); });
 }
+const SHARE_ICON='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.5 6L9 2.5 12.5 6M3.5 9.5v6h11v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderStageActions(){
-  const t=total();
-  $('#stageActions').innerHTML = `<button class="btn btn-ink" data-action="mix"${t?'':' disabled'}>${S.mixed?'Ver capas':'Mezclar'}</button>` + (S.mode==='crear' ? `<button class="btn chip-btn" data-action="empty"${t?'':' disabled'}>Vaciar</button>` : '');
+  const t=total(), card=S.mode==='carta' || t>=6;
+  $('#stageActions').innerHTML = `<button class="btn btn-ink" data-action="mix"${t?'':' disabled'}>${S.mixed?'Ver capas':'Mezclar'}</button>` + (S.mode==='crear' ? `<button class="btn chip-btn" data-action="empty"${t?'':' disabled'}>Vaciar</button>` : '')
+    + `<button class="btn chip-btn share-b" data-action="card" aria-label="Compartir tu coctel"${card?'':' disabled'}>${SHARE_ICON}<span>Compartir</span></button>`;
 }
 function renderBarra(){
   const slots=[0,1,2,3].map(i => { const d=S.barra[i];
@@ -1192,7 +1282,7 @@ function updateRows(){ const rows=document.querySelectorAll('#card .rows li'); i
 function leaveCrear(){ finishScene(); if(P) endPour(); clearFlyers(); }
 document.addEventListener('click', e => {
   const t=e.target.closest('button,[data-action],#glass'); if(!t) return;
-  if(t.id==='glass'){ if(sceneTl && sceneTl.isActive()) sceneTl.progress(1); return; }   // tap the glass to skip an animation
+  if(t.id==='glass'){ if(dragEnded) return; if(SR){ finishSurprise(); return; } if(SK.on){ endShakeLoop(true); return; } if(sceneTl && sceneTl.isActive()) sceneTl.progress(1); return; }   // tap the glass to skip an animation
   if(t.dataset.mode){
     if(t.dataset.mode===S.mode) return;
     undo=null; clearTimeout(undoT); flashMsg=null;
@@ -1218,6 +1308,15 @@ document.addEventListener('click', e => {
   else if(a==='personalize'){ finishScene(); const prev=draft; personalize(); draft=null; renderAll(); scene(tapTo(false)); if(prev && prev.parts.length) offerUndo('Reemplazamos tu receta anterior con esta.', prev); }
   else if(a==='add'){ addToBarra(); }
   else if(a==='quote'){ EOT.openQuote({step:1}); }
+  else if(a==='surprise'){ if(levSuppress) return; surprise(); }
+  else if(a==='fiesta'){ FIESTA_ON=!FIESTA_ON; try{ localStorage.setItem('eot-fiesta', FIESTA_ON?'1':'0'); }catch(_){} applyFiesta(); }
+  else if(a==='rename'){ if(S.mode!=='crear' || !total()) return; S.name=punName(S.kind, S.parts, S.name); renderCard(); scrambleName(); kick(); }
+  else if(a==='card'){ openShare(); }
+  else if(a==='share-go'){ shareCard(); }
+  else if(a==='share-save'){ saveCard(); }
+  else if(a==='share-add'){ $('#share').close(); addToBarra(); }
+  else if(a==='share-close'){ $('#share').close(); }
+  else if(a==='motion'){ askMotion(); }
 });
 
 /* Hold to pour; a quick tap pours one part. On touch the press waits a beat,
@@ -1241,7 +1340,14 @@ document.addEventListener('pointermove', e => { if(pend && Math.hypot(e.clientX-
 document.addEventListener('pointerup', () => { if(pend){ clearTimeout(pend.t); const p=pend; pend=null; startPour(p.id, p.el, true); } else releasePour(); });
 document.addEventListener('pointercancel', () => { if(pend){ clearTimeout(pend.t); pend=null; } else cancelPour(); });
 document.addEventListener('contextmenu', e => { if(e.target.closest('.bt')) e.preventDefault(); });
-document.addEventListener('scroll', kick, {passive:true, capture:true});
+const scrollPrev={};
+document.addEventListener('scroll', e => {
+  const el=e.target, key=el===document?'doc':(el.id||'');
+  if(key==='doc' || key==='shelf'){ const pos=key==='doc'?scrollY:el.scrollTop, now=performance.now(), pv=scrollPrev[key];
+    if(pv && now-pv.t<150) scrollVel=scrollVel*.4+(pos-pv.p)/Math.max(8,now-pv.t)*1000*.6;
+    scrollPrev[key]={p:pos, t:now}; }
+  kick();
+}, {passive:true, capture:true});
 addEventListener('resize', kick, {passive:true});
 
 /* Fiesta: the bottles lean toward the pointer */
@@ -1255,14 +1361,365 @@ document.addEventListener('pointermove', e => {
       b.style.setProperty('--lean', lean.toFixed(1)+'deg'); }); });
 }, {passive:true});
 
+/* =====================================================================
+   Versión lúdica. Everything below rides the same engine: the lever is
+   Elixir's tap, the surprise pours real bottles from the wall, the hand
+   shake drives the same shaker, and the card draws the same glass.
+   ===================================================================== */
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const inGroup = g => Object.keys(ING).filter(id => ING[id].g===g);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const cap = w => w.charAt(0).toUpperCase()+w.slice(1);
+
+/* ---------- Sorpréndeme: a balanced drink of the chosen type, with a name ---------- */
+const GORDER = {licor:0, aperitivo:1, fruta:2, dulce:3, toque:4, mezcla:5};
+const GARN_FOR = {naranja:'naranja', pina:'pina', fresa:'fresa', cereza:'cereza', mango:'limon', maracuya:'limon', sandia:'menta', jamaica:'naranja', tropical:'pina', manzana:'romero'};
+function randomRecipe(kind){
+  const k=KINDS[kind], flav=id => id!==k.base && !k.spirits.includes(id);
+  for(let attempt=0; attempt<16; attempt++){
+    const parts=[], get=id => parts.find(p => p[0]===id);
+    const sum=() => parts.reduce((t,[,v]) => t+v, 0), alc=() => parts.reduce((t,[id,v]) => t+(ING[id].alc?v:0), 0);
+    const add=(id,v) => { v=Math.round(v*2)/2; if(v<=0) return; const r=get(id); if(r){ r[1]+=v; return; }
+      if(flav(id) && parts.filter(([x]) => flav(x)).length>=MAX_FLAVORS) return; parts.push([id,v]); };
+    if(k.alcMax){
+      const bases=k.spirits.filter(id => ING[id].g==='licor' && id!=='espumante');
+      add(Math.random()<.6 ? k.base : pick(bases), kind==='sangria' ? pick([3.5,4,4.5]) : kind==='margarita' ? pick([2.5,3]) : pick([2,2.5]));
+      if(kind==='sangria' && Math.random()<.3) add('espumante', 1);
+      if(Math.random()<.6) add(pick(LIQUEURS), Math.min(pick([.5,1,1]), k.alcMax-alc()));
+    } else add(pick(['soda','soda','tonica','ginger','toronja','coco']), pick([3,3.5,4]));
+    const fruits=inGroup('fruta').filter(id => id!=='limon'), f1=pick(fruits);
+    add(f1, pick([2.5,3,3.5]));
+    if(Math.random()<.35) add(pick(fruits.filter(id => id!==f1)), pick([1,1.5]));
+    if(Math.random()<.45) add(pick(inGroup('toque')), .5);
+    const T=pick([9,9.5,10]);
+    if(['vodka','ron','ginebra','soda'].includes(kind) && Math.random()<.65) add(pick(['soda','tonica','ginger','toronja','coco']), T-sum()-1);
+    if(sum()<T) add(f1, T-sum());
+    const over=sum()-MAX; if(over>0){ const r=get(f1); r[1]=Math.max(1, r[1]-over); }
+    // balance by trading some of the main fruit for lime or a sweetener, so the glass stays full
+    const trade=(to,v) => { const r=get(f1); v=Math.min(v, r[1]-1); if(v<=0) return; const n=parts.length; add(to,v); if(parts.length>n || get(to)) r[1]-=v; };
+    let b=balanceOf(parts);
+    if(b>.8) trade('limon', b>1.5?1.5:1);
+    b=balanceOf(parts);
+    if(b<-.35) trade(pick(inGroup('dulce')), b<-.9?1:.5);
+    const t=sum(); b=balanceOf(parts);
+    if(t<6 || t>MAX+1e-6 || alc()>k.alcMax+1e-6 || b<-.6 || b>1.4) continue;
+    parts.sort((a,c) => (GORDER[ING[a[0]].g]-GORDER[ING[c[0]].g]) || (a[0]===k.base?-1:c[0]===k.base?1:0));
+    const rim=k.rim ? pick(kind==='margarita'?['sal','sal','tajin','tajin','azucar']:['sal','tajin','azucar','no','no']) : 'no';
+    let gar=Math.random()<.2 ? pick(Object.keys(GARNISH).filter(g => g!=='no')) : (GARN_FOR[f1]||'limon');
+    if(parts.some(([id]) => id==='menta'||id==='albahaca') && Math.random()<.5) gar='menta';
+    return {parts, rim, gar, name:punName(kind, parts)};
+  }
+  const base=k.alcMax ? k.base : 'soda';
+  return {parts:[[base, k.alcMax?Math.min(3,k.alcMax):4], ['mango',4.5], ['limon',1.5]], rim:k.rim?'sal':'no', gar:'limon', name:'La de la casa'};
+}
+function punName(kind, parts, avoid){
+  const fr=parts.filter(([id]) => ING[id].g==='fruta' && id!=='limon').sort((a,b) => b[1]-a[1])[0];
+  const id=fr&&fr[0], F=fr?ING[id].n:null, f=F&&F.toLowerCase(), has=x => parts.some(p => p[0]===x), o=[];
+  if(kind==='margarita'){ if(F) o.push(RITA[id]||`${F}-Rita`); o.push('Rita la Coqueta'); if(has('jalapeno')) o.push('Rita la Picante'); if(has('mezcal')) o.push('Rita Ahumada'); }
+  if(kind==='sangria'){ o.push(f?`Sangría de ${f}`:'Sangría de la casa', 'Sangría Sabrosa'); if(has('espumante')) o.push('Sangría con Burbujas'); }
+  if(kind==='vodka'){ if(F) o.push(`${F} on Tap`, `${F} Bonita`); o.push('Vodka con Flow'); }
+  if(kind==='ron'){ if(F) o.push(`Ron & ${F}`); o.push('Ron con Flow', 'Ron-Ron'); }
+  if(kind==='ginebra'){ if(f) o.push(`Gin de ${f}`); o.push('Gin-tástico'); }
+  if(kind==='soda'){ if(f) o.push(`Burbuja de ${f}`, `Soda de ${f}`); o.push('Pa’ los Pelaos'); }
+  if(has('cafe')) o.push('Despierta Fiesta'); if(has('curacao')){ const [r,g,b]=mixLin(parts); if(b>r*1.15 && b>g*.9) o.push('Azul Pacífico'); } if(has('vermutrojo')||has('aperitivo')) o.push('Amargo y Coqueto');
+  if(Math.random()<.3 || !o.length) o.push(pick(['Pa’ la Foto', 'Llave Mágica', 'La del Cumpleañero']));
+  const c=o.filter(x => x && x!==avoid && x.length<=28);
+  return pick(c.length?c:o);
+}
+
+/* Pull the lever: the wall lights up, the bottles come over one by one and pour */
+function pullLever(){
+  haptic(15);
+  const tl=gsap.timeline({onUpdate:kick});
+  tl.to(V.tap,{pull:1, wig:0, duration:.14, ease:'power2.out'}).to(V.cup,{dy:2, duration:.05, yoyo:true, repeat:1},'<.1').to(V.tap,{pull:0, duration:.55, ease:'back.out(2.6)'},'+=.12');
+  if(reduced()) tl.progress(1);
+}
+function wallChase(ids){
+  if(reduced()) return;
+  const bts=[...document.querySelectorAll('.bt:not(.off)')]; if(!bts.length) return;
+  let n=0; const iv=setInterval(() => {
+    bts.forEach(b => b.classList.remove('lit'));
+    if(++n>11 || !SR){ clearInterval(iv); if(SR) ids.forEach(id => { const b=slotEl(id); if(b) b.classList.add('pick'); }); return; }
+    for(let i=0;i<5;i++) bts[Math.floor(Math.random()*bts.length)].classList.add('lit');
+  }, 62);
+}
+function autoPour(id, amt){
+  return new Promise(res => {
+    FL.forEach(f => { if(f.id!==id) sendBack(f); });
+    if(!total() && V.ice.o<.5) iceIn();
+    const el=slotEl(id); if(el) el.classList.remove('pick');
+    P={id, el, holding:false, quota:amt, base:0, poured:0, flowing:false, fast:3.2, done:res};
+    S.pouring=id; updateBadges(); flyIn(flyer(id));
+  });
+}
+function applyRecipe(r){ S.parts=r.parts.map(x => [...x]); S.rim=r.rim; S.gar=r.gar; S.name=r.name; S.mixed=false; }
+function surpriseDone(me){
+  renderLive();
+  const m=`Te armamos «${me.r.name}»: ${tasting(me.r.parts)}. Mézclalo o ajústalo a tu gusto.`;
+  if(me.before) offerUndo(m, me.before); else flash(m, 6500);
+}
+function surprise(){
+  if(S.mode!=='crear' || SR) return;
+  lastAct=performance.now();
+  finishScene(); if(P) endPour(); clearFlyers();
+  if(!S.kind) S.kind='margarita';
+  const r=randomRecipe(S.kind), me={r, before: total()>0 ? snap() : null};
+  undo=null; clearTimeout(undoT); flashMsg=null;
+  pullLever();
+  if(reduced()){ applyRecipe(r); renderAll(); syncInstant(); surpriseDone(me); return; }
+  SR=me;
+  S.parts=[]; S.mixed=false; S.rim=r.rim; S.gar='no'; S.name='';
+  renderLive();
+  const tl=TL().add(drainTl()); scene(tl);
+  wallChase(r.parts.map(p => p[0]));
+  flash('Jalaste la llave: te armamos uno…', 5000);
+  (async () => {
+    await wait(Math.max(820, tl.duration()*1000+120));
+    for(const [id,v] of r.parts){ if(SR!==me) return; await autoPour(id, v); if(SR!==me) return; await wait(40); }
+    if(SR!==me) return;
+    SR=null;
+    S.gar=r.gar; S.name=r.name; renderCard(); changeGarnish(r.gar); scrambleName();
+    surpriseDone(me);
+  })();
+}
+/* A tap on the glass, or any other action, lands the surprise at once */
+function finishSurprise(){
+  if(!SR) return; const me=SR; SR=null;
+  if(P) P.done=null;
+  if(sceneTl && sceneTl.isActive()) sceneTl.progress(1);
+  P=null; S.pouring=null; gsap.killTweensOf(FS); clearFlyers();
+  document.querySelectorAll('.bt.lit,.bt.pick').forEach(b => b.classList.remove('lit','pick'));
+  applyRecipe(me.r); renderAll(); syncInstant(); surpriseDone(me); kick();
+}
+function scrambleName(){
+  const el=$('#name'); if(!el || reduced()) return;
+  const target=S.name, abc='abcdefghijklmnopqrstuvwxyzáéíóúñ'; let i=0; const n=14;
+  const iv=setInterval(() => { i++; const k=Math.floor(target.length*i/n);
+    el.value=target.slice(0,k)+[...target.slice(k)].map(c => c===' '?' ':abc[Math.floor(Math.random()*abc.length)]).join('');
+    if(i>=n){ clearInterval(iv); el.value=target; } }, 32);
+}
+
+/* The lever can be pulled: drag the handle down, or just tap it */
+document.addEventListener('pointerdown', e => { const h=e.target.closest('#leverHit'); if(!h || e.button>0) return; lev={id:e.pointerId, y:e.clientY, moved:false}; try{ h.setPointerCapture(e.pointerId); }catch(_){} });
+document.addEventListener('pointermove', e => { if(!lev || e.pointerId!==lev.id) return; const dy=e.clientY-lev.y; if(!lev.moved && Math.abs(dy)<5) return;
+  lev.moved=true; gsap.killTweensOf(V.tap,'pull'); V.tap.pull=Math.max(0,Math.min(1,dy/70)); kick(); });
+document.addEventListener('pointerup', e => { if(!lev || e.pointerId!==lev.id) return; const l=lev; lev=null; if(!l.moved) return;
+  levSuppress=true; setTimeout(() => { levSuppress=false; }, 60);
+  if(V.tap.pull>.5) surprise(); else gsap.to(V.tap,{pull:0, duration:.4, ease:'back.out(3)', onUpdate:kick}); });
+document.addEventListener('pointerdown', () => { lastAct=performance.now(); }, {passive:true, capture:true});
+/* An empty glass nudges the lever now and then, three times at most */
+setInterval(() => {
+  if(document.hidden || reduced() || S.mode!=='crear' || total() || SR || wiggles>=3 || performance.now()-lastAct<3500) return;
+  wiggles++; gsap.to(V.tap,{keyframes:{wig:[0,-10,8,-5,3,0]}, duration:.8, ease:'none', onUpdate:kick});
+}, 4200);
+function placeLever(){
+  const lh=$('#leverHit'); if(!lh) return;
+  const on=S.mode==='crear' && V.tap.x>TAPX*.9, key=on?'on'+Math.round(V.tap.x):'off';
+  if(key===leverKey) return; leverKey=key;
+  if(!on){ lh.hidden=true; return; }
+  lh.hidden=false;
+  const m=svg.getScreenCTM(), sb=$('.stage').getBoundingClientRect();
+  const a=pt(TAPX+145, TAPY-32).matrixTransform(m), b=pt(TAPX+255, TAPY+40).matrixTransform(m);
+  let x=a.x-sb.left, y=a.y-sb.top, w=b.x-a.x, h=b.y-a.y;
+  if(w<44){ x-=(44-w)/2; w=44; } if(h<44){ y-=(44-h)/2; h=44; }
+  Object.assign(lh.style,{left:x.toFixed(1)+'px', top:y.toFixed(1)+'px', width:w.toFixed(1)+'px', height:h.toFixed(1)+'px'});
+}
+new ResizeObserver(() => { leverKey=''; kick(); }).observe(svg);
+
+/* ---------- shake it yourself: drag the shaker, or shake the phone ---------- */
+function shakeHit(){
+  SK.energy++; SK.left=Math.max(SK.left,.55);
+  V.frost=Math.min(1,V.frost+.05); V.mix=Math.min(.85,V.mix+.04); haptic(8);
+  if(fiesta()){ const m=$('#shaker').getScreenCTM(), q=pt(Math.random()<.5?104:296, 134).matrixTransform(m); for(let i=0;i<3;i++) chips(q.x, q.y, mixColor(viewParts())); }
+  kick();
+}
+svg.addEventListener('pointerdown', e => {
+  if(!SK.on || e.button>0) return;
+  drag={id:e.pointerId, x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, lt:performance.now(), v:0, peak:0, moved:false, sc:1/svg.getScreenCTM().a};
+  try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+});
+svg.addEventListener('pointermove', e => {
+  if(!drag || e.pointerId!==drag.id || !SK.on) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!drag.moved){ if(Math.hypot(dx,dy)<6) return; drag.moved=true; SK.hand=true; gsap.killTweensOf(V.sk); V.sk.a=0; }
+  V.sk.x=Math.max(-70,Math.min(70,dx*drag.sc*.85));
+  V.sk.y=-44+Math.max(-70,Math.min(46,dy*drag.sc*.9));
+  V.sk.r=-32+Math.max(-24,Math.min(24,dx*drag.sc*.3));
+  const now=performance.now(), dt=Math.max(4,now-drag.lt)/1000;
+  const vx=(e.clientX-drag.lx)/dt, vy=(e.clientY-drag.ly)/dt, v=Math.abs(vy)>=Math.abs(vx)?vy:vx;
+  drag.peak=Math.max(drag.peak, Math.abs(v));
+  if(drag.v && Math.sign(v)!==Math.sign(drag.v) && drag.peak>320){ shakeHit(); drag.peak=0; }
+  if(Math.abs(v)>30) drag.v=v;
+  drag.lx=e.clientX; drag.ly=e.clientY; drag.lt=now; kick();
+});
+function endDrag(e){
+  if(!drag || (e && e.pointerId!==drag.id)) return;
+  const moved=drag.moved; drag=null; if(!moved) return;
+  dragEnded=true; setTimeout(() => { dragEnded=false; }, 60);
+  SK.hand=false; if(!SK.on) return;
+  SK.left=Math.max(SK.left,.3);
+  gsap.to(V.sk,{x:0, y:-44, r:-32, duration:.28, ease:'power2.out', onUpdate:kick});
+  gsap.to(V.sk,{a:SK.F?15:12, duration:.15, onUpdate:kick});
+}
+svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+function onMotion(e){
+  if(!SK.on) return; const a=e.acceleration; if(!a || a.x==null) return;
+  const m=Math.hypot(a.x, a.y||0, a.z||0), now=performance.now();
+  if(m>13 && now-SK.lastHit>140){ SK.lastHit=now; shakeHit(); V.sk.a=Math.min(22, (V.sk.a||0)+3); }
+}
+function addMotion(){ if(addMotion.done) return; addMotion.done=true; addEventListener('devicemotion', onMotion, {passive:true}); }
+const MOTION_ASK = !!(window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission==='function');
+if(window.DeviceMotionEvent && !MOTION_ASK) addMotion();
+function askMotion(){
+  if(!MOTION_ASK) return;
+  DeviceMotionEvent.requestPermission().then(r => {
+    if(r==='granted'){ motionOK=true; addMotion(); if(SK.on) SK.left=Math.max(SK.left,2.4); flash('Listo: agita el teléfono.', 3000); }
+    else flash('Sin permiso de movimiento: arrastra el vaso para agitarlo.', 4000);
+  }).catch(() => {});
+}
+function coach(){
+  const touch=matchMedia('(pointer:coarse)').matches;
+  const act=(touch && MOTION_ASK && !motionOK) ? {label:'Usar el teléfono', action:'motion'} : null;
+  flash(touch ? '¡Agítalo tú! Arrastra el vaso o agita el teléfono: más agitado, más espuma.' : '¡Agítalo tú! Arrastra el vaso arriba y abajo: más agitado, más espuma.', 5500, act);
+}
+
+/* ---------- the colour of the drink, the sticker, the lever, per frame ---------- */
+function drawWhimsy(tot, mixL){
+  const has=tot>.05, key=(has?lin2hex(mixL):'0')+V.burst.toFixed(2);
+  if(key!==washKey){ washKey=key; const w=$('#work').style;
+    w.setProperty('--wash', has?lin2hex(linLerp(WASH0,mixL,.2+.12*V.burst)):'#EDEDEB');
+    w.setProperty('--glow', has?lin2hex(linLerp(WHITE_L,mixL,.46+.34*V.burst)):'#F4F4F2');
+    w.setProperty('--wall-light', has?lin2hex(linLerp(WALL0,mixL,.32+.2*V.burst)):'#1D1D1B'); }
+  const nm=(S.mode==='carta' ? preset(S.preset).n : S.name.trim());
+  if(nm!==stkName){ stkName=nm; setSticker(nm); }
+  const vis=!!nm && tot>.3 && V.tin.y<-200 && V.fillK>.9;
+  if(vis && !stkVis){ stkVis=true; slap(); }
+  else if(!vis && stkVis){ stkVis=false; gsap.to(V.stk,{o:0, duration:.15, onUpdate:kick}); }
+  const st=$('#sticker'); st.setAttribute('opacity', V.stk.o.toFixed(2));
+  st.setAttribute('transform', `translate(${G.cx} ${G.floor-34}) rotate(${V.stk.r.toFixed(1)}) scale(${(V.stk.s*V.stk.fit).toFixed(3)})`);
+  placeLever();
+}
+function setSticker(nm){
+  const t=$('#stkT'), r=$('#stkR'); t.textContent=nm||''; if(!nm) return;
+  let w=0; try{ w=t.getComputedTextLength(); }catch(e){ w=nm.length*8; }
+  const pad=10; r.setAttribute('x',(-w/2-pad).toFixed(1)); r.setAttribute('width',(w+pad*2).toFixed(1));
+  V.stk.fit=Math.min(1, 124/(w+pad*2));
+}
+function slap(){
+  if(reduced()){ Object.assign(V.stk,{o:1, s:1, r:-3}); return; }
+  gsap.killTweensOf(V.stk);
+  gsap.set(V.stk,{o:0, s:1.7, r:8});
+  gsap.to(V.stk,{o:1, duration:.1, onUpdate:kick});
+  gsap.to(V.stk,{s:1, r:-3, duration:.42, ease:'back.out(2.3)', onUpdate:kick});
+}
+document.fonts && document.fonts.ready.then(() => { stkName=null; kick(); });
+
+/* ---------- the wall sways with the scroll, and the bottles clink ---------- */
+function stepWhimsy(dt){
+  if(SK.on){ SK.total+=dt; if(!SK.hand) SK.left-=dt;
+    V.frost=Math.min(1, V.frost+dt*1.15); V.mix=Math.min(.85, V.mix+dt*1.05);
+    if(SK.left<=0 || SK.total>6) endShakeLoop(false);
+    kick(); }
+  const live=fiesta() && S.mode==='crear';
+  scrollVel*=Math.exp(-dt*9);
+  const tgt=live ? Math.max(-9,Math.min(9,-scrollVel*.0065)) : 0;
+  for(let i=0;i<2;i++){ const h=dt/2; swayV+=((tgt-swayX)*170-swayV*11)*h; swayX+=swayV*h; }
+  const wl=$('.wall');
+  if(Math.abs(swayX)>.04 || Math.abs(swayV)>.4){
+    if(wl){ wl.style.setProperty('--sway', swayX.toFixed(2)+'deg');
+      const dir=Math.sign(swayV);
+      if(live && dir && dir!==lastSwayDir && Math.abs(swayX)>3.2){ wl.classList.remove('clink'); void wl.offsetWidth; wl.classList.add('clink'); }
+      lastSwayDir=dir; }
+    kick();
+  } else if(swayX!==0){ swayX=0; swayV=0; if(wl) wl.style.setProperty('--sway','0deg'); }
+}
+
+/* ---------- fiesta switch ---------- */
+function applyFiesta(){
+  const on=fiesta(); document.body.classList.toggle('fiesta', on);
+  const sw=$('#fsw'); if(sw){ sw.setAttribute('aria-checked', String(FIESTA_ON && !reduced())); sw.disabled=reduced(); if(reduced()) sw.title='Tu sistema pide menos movimiento'; }
+  if(!on) document.querySelectorAll('.bt').forEach(b => b.style.removeProperty('--lean'));
+  kick();
+}
+RM.addEventListener && RM.addEventListener('change', applyFiesta);
+
+/* ---------- the drink card: drawn on a canvas, shared as a picture ---------- */
+let shareFile=null, shareURL=null;
+const slugify = w => w.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'coctel';
+function loadImg(src){ return new Promise((res,rej) => { const i=new Image(); i.onload=() => res(i); i.onerror=rej; i.src=src; }); }
+function cardGlassSVG(){
+  const parts=S.parts, t=parts.reduce((a,[,v]) => a+v, 0), surf=G.floor-t*UNIT, mixed=S.mixed || S.mode==='carta';
+  const inner=`${wallX(G.top,-1)+4},${G.top} ${wallX(G.floor,-1)+4},${G.floor} ${wallX(G.floor,1)-4},${G.floor} ${wallX(G.top,1)-4},${G.top}`;
+  const outline=`M${wallX(G.top,-1)} ${G.top} L${wallX(G.floor+10,-1).toFixed(1)} ${G.floor+10} L${wallX(G.floor+10,1).toFixed(1)} ${G.floor+10} L${wallX(G.top,1)} ${G.top}`;
+  let liq='';
+  if(mixed) liq=`<rect x="90" y="${surf.toFixed(1)}" width="220" height="${(G.floor+12-surf).toFixed(1)}" fill="${mixColor(parts)}"/><rect x="${G.x0}" y="${(surf-3).toFixed(1)}" width="${G.w}" height="9" rx="4.5" fill="#FFFFFF" opacity=".85"/>`;
+  else { let y=G.floor+8; parts.forEach(([id,v],i) => { const h=v*UNIT+(i===0?8:0); y-=h; liq+=`<rect x="90" y="${y.toFixed(1)}" width="220" height="${(h+.6).toFixed(1)}" fill="${ING[id].c}"/>`; }); }
+  let ice=''; ICE.forEach(c => { const hs=c.sz/2; ice+=`<g transform="translate(${G.cx+c.dx} ${(surf-c.sz*.22).toFixed(1)}) rotate(${c.rot})"><rect x="${-hs}" y="${-hs}" width="${c.sz}" height="${c.sz}" rx="5" fill="#FFFFFF" fill-opacity=".62" stroke="#0E0E0C" stroke-opacity=".3" stroke-width="1.3"/></g>`; });
+  const rb=G.top+13;
+  const rim=S.rim!=='no' ? `<defs><pattern id="g" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${RIMS[S.rim].c}"/><circle cx="1.5" cy="1.5" r="1.1" fill="#0E0E0C" opacity=".28"/><circle cx="4.5" cy="4.2" r=".9" fill="#0E0E0C" opacity=".16"/></pattern></defs><polygon points="${wallX(G.top,-1)-2},${G.top} ${(wallX(rb,-1)-2).toFixed(1)},${rb} ${(wallX(rb,1)+2).toFixed(1)},${rb} ${wallX(G.top,1)+2},${G.top}" fill="url(#g)" stroke="#0E0E0C" stroke-width="1.5" stroke-linejoin="round"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 300 300" width="900" height="900"><defs><clipPath id="in"><polygon points="${inner}"/></clipPath></defs><polygon points="${inner}" fill="#FFFFFF" opacity=".7"/><g clip-path="url(#in)">${liq}${t?ice:''}</g><path d="${outline}" fill="none" stroke="#0E0E0C" stroke-width="3.5" stroke-linejoin="round"/>${rim}${t?garnishMarkup(S.gar):''}</svg>`;
+}
+function wrapItems(x, items, max){ const out=[]; let ln=''; items.forEach(it => { const t=ln?ln+'  ·  '+it:it; if(x.measureText(t).width>max && ln){ out.push(ln); ln=it; } else ln=t; }); if(ln) out.push(ln); return out; }
+async function drawCard(name){
+  const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const F='Outfit, system-ui, sans-serif';
+  try{ await Promise.all(['400 30px Outfit','500 30px Outfit','600 72px Outfit'].map(f => document.fonts.load(f))); }catch(_){}
+  const parts=S.parts, mixL=mixLin(parts);
+  const wash=lin2hex(linLerp(WASH0,mixL,.24)), glow=lin2hex(linLerp(WHITE_L,mixL,.62));
+  x.fillStyle=wash; x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(540,540,30,540,540,500); g.addColorStop(0,glow); g.addColorStop(1,wash); x.fillStyle=g; x.fillRect(0,150,W,1070);
+  x.fillStyle='#0E0E0C'; x.fillRect(0,0,W,150);
+  try{ const logo=await loadImg('../assets/img/logo-lockup-white.svg'); x.drawImage(logo, 72, 40, 161, 70); }catch(_){}
+  x.fillStyle='#A9A9A4'; x.font=`500 30px ${F}`; x.textAlign='right'; x.textBaseline='alphabetic'; x.fillText('Arma tu Barra', W-72, 88);
+  const gi=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardGlassSVG()));
+  x.drawImage(gi, 180, 165, 720, 720);
+  let fs=76; x.font=`600 ${fs}px ${F}`; while(x.measureText(name).width>860 && fs>40){ fs-=4; x.font=`600 ${fs}px ${F}`; }
+  const tw=x.measureText(name).width, bw=tw+fs*.56, bh=fs*1.3;
+  x.save(); x.translate(540, 935); x.rotate(-1.5*Math.PI/180); x.fillStyle='#0E0E0C'; x.fillRect(-bw/2, -bh/2, bw, bh);
+  x.fillStyle='#FFFFFF'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(name, 0, fs*.04); x.restore();
+  x.textAlign='center'; x.textBaseline='alphabetic'; x.fillStyle='#55554F'; x.font=`400 30px ${F}`;
+  x.fillText(cap(tasting(parts)), 540, 1040);
+  x.fillStyle='#0E0E0C'; x.font=`500 28px ${F}`;
+  wrapItems(x, parts.map(([id,v]) => `${ING[id].n} ${ml(v)} ml`), 940).slice(0,3).forEach((ln,i) => x.fillText(ln, 540, 1092+i*40));
+  x.fillStyle='#0E0E0C'; x.fillRect(0,1220,W,130);
+  x.textAlign='left'; x.fillStyle='#FFFFFF'; x.font=`600 30px ${F}`; x.fillText('Elixir on Tap', 72, 1276);
+  x.fillStyle='#A9A9A4'; x.font=`400 24px ${F}`; x.fillText('Maqueta de propuesta · receta de ejemplo', 72, 1314);
+  x.textAlign='right'; x.fillStyle='#FFFFFF'; x.font=`500 28px ${F}`; x.fillText('@elixirpanama', W-72, 1296);
+  return await new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function openShare(){
+  const d=$('#share'); if(!d || d.open) return;
+  finishScene();
+  const name=(S.mode==='carta' ? preset(S.preset).n : (S.name.trim()||suggestions()[0]||'Mi coctel'));
+  const img=$('#shareImg'); img.removeAttribute('src'); img.alt=`Tarjeta de ${name}`;
+  d.querySelector('.share-add').hidden = S.barra.length>=4 || (S.mode==='crear' && total()<6);
+  d.querySelector('[data-action="share-go"]').hidden = true;
+  shareFile=null; d.showModal();
+  try{
+    const blob=await drawCard(name); if(shareURL) URL.revokeObjectURL(shareURL);
+    shareURL=URL.createObjectURL(blob); img.src=shareURL;
+    shareFile=new File([blob], slugify(name)+'.png', {type:'image/png'});
+    d.querySelector('[data-action="share-go"]').hidden = !(navigator.canShare && navigator.canShare({files:[shareFile]}));
+  }catch(err){ console.error(err); }
+}
+function shareCard(){ if(!shareFile) return; navigator.share({files:[shareFile], title:shareFile.name.replace(/\.png$/,''), text:'Mi coctel para la Barra · Elixir on Tap'}).catch(() => {}); }
+function saveCard(){ if(!shareURL) return; const a=document.createElement('a'); a.href=shareURL; a.download=shareFile?shareFile.name:'coctel.png'; document.body.appendChild(a); a.click(); a.remove(); }
+$('#share').addEventListener('click', e => { if(e.target===e.currentTarget) e.currentTarget.close(); });
+
 /* The frame loop: GSAP's ticker, drawing only while something moves */
 gsap.ticker.add((time, dtMs) => { const dt=Math.min(dtMs,50)/1000; step(dt, time*1000); if(idle<30){ draw(time*1000); idle++; } });
 
 /* ---------- review states: #carta (default), #crear, #pared (#crear, scrolled to the wall on a phone),
-   #mezclar, #barra; add ?modo=fiesta for the experiment ---------- */
+   #mezclar, #barra, plus #sorpresa (pulls the lever) and #tarjeta (opens the drink card) ---------- */
 function demo(){
   let h=location.hash.slice(1); const review=['carta','crear','pared','mezclar','barra'].includes(h); const toWall=h==='pared'; if(toWall) h='crear';
   finishScene(); if(P) endPour(); clearFlyers(); draft=null; undo=null;
+  if(h==='sorpresa' || h==='tarjeta'){
+    S.barra=EOT.barra; startKind('margarita');
+    if(h==='tarjeta'){ S.parts=[['tequila',3],['maracuya',3.5],['limon',1],['mango',2.5]]; S.rim='tajin'; S.gar='limon'; S.name='Maracu-Rita'; S.mixed=true; }
+    renderAll(); syncInstant(); kick();
+    setTimeout(h==='sorpresa'?surprise:openShare, 600); return;
+  }
   const add=id => { const p=preset(id); S.barra.push({n:p.n, parts:p.parts.map(x=>[...x]), rim:p.rim, gar:p.gar, pid:p.id}); };
   if(!review){
     const q=new URLSearchParams(location.search); S.barra=EOT.barra;
@@ -1292,7 +1749,7 @@ function demo(){
   kick();
 }
 function splashFrozen(c){ const s=surfaceY(); [[-26,-22,2.6],[-12,-34,2],[14,-28,2.4],[27,-15,1.8],[4,-44,1.6]].forEach(([dx,dy,r]) => drops.push({x:G.cx+2+dx, y:s+dy, vx:0, vy:0, t:0, life:1e9, c, r})); }
-if(FIESTA_ASKED){ document.body.classList.add('fiesta'); const tag=document.createElement('p'); tag.className='ftag'; tag.textContent='Modo fiesta · experimento'; $('.stage').appendChild(tag); }
+applyFiesta();
 initScene();
 EOT.onChange((b, fresh, from) => { if(from==='mixer') return; S.barra=b; renderBarra(); renderCard(); });
 window.addEventListener('hashchange', demo);

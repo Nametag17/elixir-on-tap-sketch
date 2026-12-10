@@ -11,10 +11,19 @@ const ING = {
   ronanejo:  {n:'Ron añejo', en:'Aged rum', c:'#B8732E', g:'licor', alc:1, d:1, a:0, src:'supuesto', sh:'round'},
   seco:      {n:'Seco', en:'Seco', c:'#E9EEEB', g:'licor', alc:1, d:0, a:0, src:'supuesto', sh:'tall'},
   ginebra:   {n:'Ginebra', en:'Gin', c:'#E3ECF1', g:'licor', alc:1, d:0, a:0, src:'supuesto', sh:'square'},
-  licor:     {n:'Licor de naranja', en:'Orange liqueur', c:'#F3B04A', g:'licor', alc:1, d:2, a:0, src:'supuesto', sh:'round'},
   vino:      {n:'Vino tinto', en:'Red wine', c:'#6B1A2B', g:'licor', alc:1, d:1, a:1, src:'post', sh:'wine'},
   vinoblanco:{n:'Vino blanco', en:'White wine', c:'#EADB93', g:'licor', alc:1, d:1, a:1, src:'supuesto', sh:'wine'},
   espumante: {n:'Espumante', en:'Sparkling wine', c:'#F1E4AA', g:'licor', alc:1, d:1, a:1, src:'supuesto', sh:'sparkling', fizz:1},
+  /* Liqueurs and aperitivos: every one keeps in a keg for days. Cream liqueurs stay out: dairy curdles on tap */
+  licor:     {n:'Licor de naranja', en:'Orange liqueur', c:'#F3B04A', g:'aperitivo', alc:1, d:2, a:0, src:'supuesto', sh:'round'},
+  curacao:   {n:'Curaçao azul', en:'Blue curaçao', c:'#1F7AE0', g:'aperitivo', alc:1, d:3, a:0, src:'supuesto', sh:'tall'},
+  cafe:      {n:'Licor de café', en:'Coffee liqueur', c:'#3A2418', g:'aperitivo', alc:1, d:3, a:0, src:'supuesto', sh:'round'},
+  amaretto:  {n:'Amaretto', en:'Amaretto', c:'#A8541C', g:'aperitivo', alc:1, d:3, a:0, src:'supuesto', sh:'square'},
+  durazno:   {n:'Licor de durazno', en:'Peach liqueur', c:'#F7C59F', g:'aperitivo', alc:1, d:3, a:0, src:'supuesto', sh:'round'},
+  sauco:     {n:'Licor de saúco', en:'Elderflower liqueur', c:'#EDE3B0', g:'aperitivo', alc:1, d:3, a:0, src:'supuesto', sh:'square'},
+  aperitivo: {n:'Aperitivo amargo', en:'Bitter aperitivo', c:'#E4572E', g:'aperitivo', alc:1, d:2, a:1, src:'supuesto', sh:'tall'},
+  vermutrojo:{n:'Vermut rojo', en:'Sweet vermouth', c:'#8A3A1E', g:'aperitivo', alc:1, d:2, a:1, src:'supuesto', sh:'wine'},
+  vermutseco:{n:'Vermut seco', en:'Dry vermouth', c:'#E6DFB8', g:'aperitivo', alc:1, d:0, a:1, src:'supuesto', sh:'wine'},
   soda:      {n:'Soda', en:'Soda', c:'#D8ECF2', g:'mezcla', alc:0, d:0, a:0, src:'post', sh:'soda', fizz:1},
   tonica:    {n:'Agua tónica', en:'Tonic', c:'#E1F0F0', g:'mezcla', alc:0, d:1, a:0, src:'supuesto', sh:'soda', fizz:1},
   toronja:   {n:'Soda de toronja', en:'Grapefruit soda', c:'#F5B3A1', g:'mezcla', alc:0, d:1, a:1, src:'supuesto', sh:'soda', fizz:1},
@@ -46,19 +55,22 @@ const ING = {
   jalapeno:  {n:'Jalapeño', en:'Jalapeño', c:'#6FA83A', g:'toque', alc:0, d:0, a:0, src:'supuesto', sh:'dropper'},
   angostura: {n:'Angostura', en:'Angostura', c:'#7A2E1E', g:'toque', alc:0, d:0, a:0, src:'supuesto', sh:'dropper'}
 };
-const GROUPS = [['licor','Licores y vinos'],['mezcla','Mezcladores'],['fruta','Frutas y jugos'],['dulce','Para endulzar'],['toque','Toques']];
+const GROUPS = [['licor','Destilados y vinos'],['aperitivo','Licores y aperitivos'],['mezcla','Mezcladores'],['fruta','Frutas y jugos'],['dulce','Para endulzar'],['toque','Toques']];
 const RIMS = {sal:{n:'Sal', en:'Salt', c:'#FFFFFF', src:'post'}, tajin:{n:'Tajín', en:'Tajín', c:'#C2452D', src:'supuesto'}, azucar:{n:'Azúcar', en:'Sugar', c:'#F6F1E4', src:'supuesto'}, no:{n:'Sin escarchado', en:'No rim', s:'Ninguno'}};
 const GARNISH = {limon:{n:'Rueda de limón', en:'Lime wheel', s:'Limón', src:'foto'}, naranja:{n:'Naranja seca', en:'Dried orange', s:'Naranja', src:'foto'}, pina:{n:'Gajo de piña', en:'Pineapple wedge', s:'Piña', src:'supuesto'}, fresa:{n:'Fresa', en:'Strawberry', src:'supuesto'}, cereza:{n:'Cereza', en:'Cherry', src:'supuesto'}, menta:{n:'Hierbabuena', en:'Mint sprig', src:'foto'}, romero:{n:'Romero', en:'Rosemary', src:'supuesto'}, pepino:{n:'Pepino', en:'Cucumber', src:'supuesto'}, no:{n:'Sin decoración', en:'No garnish', s:'Ninguna'}};
 
 /* Our rules until the owner sets them: the spirits each type takes, and the most alcohol in it (of 10 parts) */
 const KINDS = {
-  margarita:{n:'Margarita', en:'Margarita', base:'tequila', spirits:['tequila','mezcal','licor'], alcMax:4, rim:true, art:'una margarita'},
-  sangria:  {n:'Sangría', en:'Sangría', base:'vino', spirits:['vino','vinoblanco','espumante','licor'], alcMax:6, rim:false, art:'una sangría'},
-  vodka:    {n:'Con vodka', en:'Vodka', s:'Vodka', base:'vodka', spirits:['vodka','licor','espumante'], alcMax:3, rim:true, art:'un coctel con vodka'},
-  ron:      {n:'Con ron', en:'Rum', s:'Ron', base:'ronblanco', spirits:['ronblanco','ronanejo','seco','licor'], alcMax:3, rim:true, art:'un coctel con ron'},
-  ginebra:  {n:'Con ginebra', en:'Gin', s:'Ginebra', base:'ginebra', spirits:['ginebra','licor','espumante'], alcMax:3, rim:false, art:'un coctel con ginebra'},
+  margarita:{n:'Margarita', en:'Margarita', base:'tequila', spirits:['tequila','mezcal'], alcMax:4, rim:true, art:'una margarita'},
+  sangria:  {n:'Sangría', en:'Sangría', base:'vino', spirits:['vino','vinoblanco','espumante'], alcMax:6, rim:false, art:'una sangría'},
+  vodka:    {n:'Con vodka', en:'Vodka', s:'Vodka', base:'vodka', spirits:['vodka','espumante'], alcMax:3, rim:true, art:'un coctel con vodka'},
+  ron:      {n:'Con ron', en:'Rum', s:'Ron', base:'ronblanco', spirits:['ronblanco','ronanejo','seco'], alcMax:3, rim:true, art:'un coctel con ron'},
+  ginebra:  {n:'Con ginebra', en:'Gin', s:'Ginebra', base:'ginebra', spirits:['ginebra','espumante'], alcMax:3, rim:false, art:'un coctel con ginebra'},
   soda:     {n:'Sin alcohol', en:'Alcohol-free', base:'soda', spirits:[], alcMax:0, rim:true, art:'un coctel sin alcohol'}
 };
+/* Liqueurs and aperitivos go in every type with alcohol, and count toward its limit */
+const LIQUEURS = Object.keys(ING).filter(id => ING[id].g === 'aperitivo');
+Object.values(KINDS).forEach(k => { if(k.alcMax) k.spirits.push(...LIQUEURS); });
 const MAX = 10, MAX_FLAVORS = 4, RATE = 2, PART_ML = 15;
 
 /* The menu. Names and descriptions are Elixir's; the parts are our guess. */

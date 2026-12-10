@@ -326,7 +326,7 @@ h1 .box{font-weight:600;letter-spacing:.004em;margin-left:.05em}
 
 <svg id="fly" aria-hidden="true"></svg>
 
-<script src="../assets/bar-data.js"></script>
+<script src="../assets/bar-data.js?v=2"></script>
 <script src="../assets/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script>
@@ -392,7 +392,7 @@ function markUnmixed(){ if(!S.mixed) return; S.mixed=false; scene(TL().to(V,{mix
 function blocked(id){
   const k=K(); if(!k) return 'Elige un tipo de coctel para empezar.';
   const x=ING[id];
-  if(x.alc && !k.spirits.includes(id)){ const h=homeKind(id); return `${x.n} no va en ${k.art}.${h?` Lo encuentras en «${h.n}».`:''}`; }
+  if(x.alc && !k.spirits.includes(id)){ if(x.g==='aperitivo') return `${x.n} lleva alcohol: va en cualquier tipo menos «${k.n}».`; const h=homeKind(id); return `${x.n} no va en ${k.art}.${h?` Lo encuentras en «${h.n}».`:''}`; }
   if(!S.parts.some(r=>r[0]===id) && isFlavor(id) && flavorCount()>=MAX_FLAVORS) return `Máximo ${MAX_FLAVORS} sabores por coctel: así se distingue cada uno.`;
   if(MAX-total()<=0.001) return 'El vaso está lleno. Mézclalo o ajusta las partes.';
   if(x.alc && k.alcMax-alcParts()<=0.001) return capMsg();
@@ -1123,7 +1123,7 @@ function renderHint(){
   else {
     const k=K(), t=total(), b=balance();
     if(!k) m='Elige un tipo de coctel para empezar.';
-    else if(k.spirits.length && !S.parts.some(([id])=>k.spirits.includes(id))) m=`Empieza por el licor: ${listEs(k.spirits.filter(id=>id!=='licor' && id!=='espumante')).toLowerCase()}.`;
+    else if(k.spirits.length && !S.parts.some(([id])=>k.spirits.includes(id) && ING[id].g==='licor')) { const l=listEs(k.spirits.filter(id=>ING[id].g==='licor' && id!=='espumante')).toLowerCase(), i=l.lastIndexOf(' y '); m=`Empieza por la base: ${i<0?l:l.slice(0,i)+' o '+l.slice(i+3)}.`; }
     else if(t<6) m=`Sigue sirviendo: faltan ${partsWord(6-t)} (${ml(6-t)} ml) para un vaso completo.`;
     else if(b<-.6) m='Quedó ácido. Suavízalo con algo de Para endulzar o una fruta dulce.';
     else if(b>1.4) m='Quedó dulce. Equilíbralo con un poco de limón.';

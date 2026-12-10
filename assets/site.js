@@ -151,9 +151,9 @@ function glassSVG(p){
     <path d="M6.4 8 L49.6 8 L45 67 L11 67 Z" fill="none" stroke="#0E0E0C" stroke-width="2" stroke-linejoin="round"/>${rim}${gar}</svg>`;
 }
 function recipeLine(p){
-  const a = p.parts.map(([id,v]) => `${ml(v)} ml ${ingName(id).toLowerCase()}`).join(' · ');
+  const a = p.parts.map(([id,v]) => `<span class="nw">${ml(v)} ml ${ingName(id).toLowerCase()}</span>`).join('\u00a0· ');
   const b = []; if(p.rim !== 'no') b.push(T.rim(L==='en'?RIMS[p.rim].en:RIMS[p.rim].n)); if(p.gar !== 'no') b.push((L==='en'?GARNISH[p.gar].en:GARNISH[p.gar].n).toLowerCase());
-  const s = b.length ? b.join(' · ') : T.ice; return `${a}<br><span>${s.charAt(0).toUpperCase()+s.slice(1)}</span>`;
+  const s = b.length ? b.join(' · ') : T.ice; return `${a}<br><span class="sub">${s.charAt(0).toUpperCase()+s.slice(1)}</span>`;
 }
 function renderCarta(){
   const el = $('#carta-list'); if(!el) return;
@@ -261,7 +261,7 @@ function drawQuote(){
     const rows = [0,1,2,3].map(i => { const d = barra[i];
       if(!d) return `<li><span class="tapn free">${i+1}</span><span class="free-l">${T.free}</span><span></span></li>`;
       const tag = isDry(d.parts) ? `<span class="tag">${T.dry}</span>` : d.custom ? `<span class="tag line">${T.newRec}</span>` : '';
-      return `<li><span class="tapn" style="background:${mixColor(d.parts)};color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(14,14,12,.22)">${i+1}</span><span><b>${esc(d.n)}</b>${tag}<small>${d.parts.map(([id,v]) => `${ml(v)} ml ${ingName(id).toLowerCase()}`).join(' · ')}</small></span><button class="x" data-eot="remove" data-i="${i}" aria-label="${esc(T.remove(d.n))}">${I.x}</button></li>`; }).join('');
+      return `<li><span class="tapn" style="background:${mixColor(d.parts)};color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(14,14,12,.22)">${i+1}</span><span><b>${esc(d.n)}</b>${tag}<small>${d.parts.map(([id,v]) => `<span class="nw">${ml(v)} ml ${ingName(id).toLowerCase()}</span>`).join('\u00a0· ')}</small></span><button class="x" data-eot="remove" data-i="${i}" aria-label="${esc(T.remove(d.n))}">${I.x}</button></li>`; }).join('');
     body = `<h3 class="sr" id="req-s" tabindex="-1">${T.steps[0]}</h3><div class="tower-art">${towerNow(barra.length===4)}</div>
       ${barra.length ? `<p class="lede2">${barra.length===4 ? T.s1full : T.s1part}</p>` : `<div class="empty-box"><b>${T.emptyB}</b> ${T.emptyP}<br><button class="btn btn-line" data-eot="to-carta">${T.pickCarta}</button></div>`}
       <ul class="rows" style="margin-top:10px">${rows}</ul>`;
